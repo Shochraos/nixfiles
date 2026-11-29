@@ -67,37 +67,31 @@
             match = {
               class = "^(zen-beta)$";
             };
-            workspace = "4 silent";
-          }
-          {
-            match = {
-              class = "^(dev.zed.Zed)$";
-            };
-            workspace = "2 silent";
+            workspace = "3 silent";
           }
           {
             match = {
               class = "^(discord)$";
             };
-            workspace = "4 silent";
+            workspace = "3 silent";
           }
           {
             match = {
               class = "^(hermes)$";
             };
-            workspace = "3 silent";
+            workspace = "2 silent";
           }
           {
             match = {
               class = "^(spotifast)$";
             };
-            workspace = "5 silent";
+            workspace = "4 silent";
           }
           {
             match = {
               class = "^(steam)$";
             };
-            workspace = "5 silent";
+            workspace = "4 silent";
           }
           {
             match = {
@@ -174,7 +168,6 @@
         workspaces = [
           1
           2
-          3
         ];
       };
 
@@ -185,8 +178,8 @@
         position = "201x0";
         scale = "1";
         workspaces = [
+          3
           4
-          5
         ];
       };
 

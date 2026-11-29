@@ -172,7 +172,8 @@
         screenshotKeycode = 107;
         settings = {
           gestures = {
-            workspace_swipe_invert = true;
+            workspace_swipe_invert = false;
+            workspace_swipe_use_r = true;
           };
         };
         gestures = [
@@ -200,15 +201,9 @@
           }
           {
             match = {
-              class = "^(dev.zed.Zed)$";
-            };
-            workspace = "3 silent";
-          }
-          {
-            match = {
               class = "^(zen-beta)$";
             };
-            workspace = "4 silent";
+            workspace = "3 silent";
           }
           {
             match = {
