@@ -52,7 +52,6 @@
               fastDeleteChannels.enable = true;
               fixImagesQuality.enable = true;
               fixSpotifyEmbeds.enable = true;
-              fixYoutubeEmbeds.enable = true;
               forceOwnerCrown.enable = true;
               fullVcpfp.enable = true;
               homeTyping.enable = true;
@@ -92,7 +91,6 @@
               whoReacted.enable = true;
               whosWatching.enable = true;
               writeUpperCase.enable = true;
-              youtubeAdblock.enable = true;
               zipPreview.enable = true;
             };
           };
