@@ -1,6 +1,6 @@
 { inputs, config, ... }:
 let
-  inherit (config) assets packageSources;
+  inherit (config) assets;
 in
 {
   den.aspects.theming = {
@@ -103,7 +103,7 @@ in
         ...
       }:
       let
-        tutanota = pkgs.callPackage packageSources.tutanotaDesktop { };
+        tutanota = pkgs.tutanota-desktop;
         tutaMatugen = pkgs.writeShellApplication {
           name = "tutanota-matugen";
           excludeShellChecks = [
