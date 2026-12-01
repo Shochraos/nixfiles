@@ -215,10 +215,6 @@
       };
 
       host.dms = {
-        plugins.dankTodoman = {
-          enable = true;
-          settings.showNearestTask = true;
-        };
         barConfigs = [
           {
             leftWidgets = [
@@ -252,19 +248,6 @@
                 size = 15;
               }
               {
-                id = "dankCalendarAgenda";
-                enabled = true;
-              }
-              {
-                id = "dankTodoman";
-                enabled = true;
-              }
-              {
-                id = "spacer";
-                enabled = true;
-                size = 15;
-              }
-              {
                 id = "gamechatMix";
                 enabled = true;
               }
@@ -288,31 +271,6 @@
               }
               {
                 id = "dankKDEConnect";
-                enabled = true;
-              }
-              {
-                id = "spacer";
-                enabled = true;
-                size = 15;
-              }
-              {
-                id = "cpuUsage";
-                enabled = true;
-                minimumWidth = true;
-              }
-              {
-                id = "cpuTemp";
-                enabled = true;
-                minimumWidth = true;
-              }
-              {
-                id = "gpuTemp";
-                enabled = true;
-                selectedGpuIndex = 0;
-                pciId = "10de:2684";
-              }
-              {
-                id = "network_speed_monitor";
                 enabled = true;
               }
               {

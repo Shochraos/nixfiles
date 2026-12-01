@@ -320,19 +320,6 @@
                 id = "workspaceSwitcher";
                 enabled = true;
               }
-              {
-                id = "spacer";
-                enabled = true;
-                size = 15;
-              }
-              {
-                id = "dankCalendarAgenda";
-                enabled = true;
-              }
-              {
-                id = "dankTodoman";
-                enabled = true;
-              }
             ];
 
             centerWidgets = [

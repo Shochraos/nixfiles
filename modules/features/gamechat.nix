@@ -1,4 +1,5 @@
-_: {
+{ inputs, ... }:
+{
   den.aspects.gamechat.nixos =
     {
       pkgs,
@@ -28,6 +29,7 @@ _: {
 
       host.dms.plugins.gamechatMix = {
         enable = true;
+        src = inputs.game-chat-mix.packages.${pkgs.stdenv.hostPlatform.system}.dms_plugin;
       };
 
       host.hyprland.keybinds = [
