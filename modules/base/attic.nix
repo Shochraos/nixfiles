@@ -13,7 +13,7 @@ in
         exec ${pkgs.bash}/bin/bash ${assets.atticEnqueueScript} ${queue} /nix/store
       '';
       upload = pkgs.writeShellScript "attic-upload" ''
-        export PATH=${pkgs.coreutils}/bin:${pkgs.attic-client}/bin
+        export PATH=${pkgs.coreutils}/bin:${pkgs.attic-client}/bin:${config.nix.package}/bin
         exec ${pkgs.bash}/bin/bash ${assets.atticUploadScript} ${queue} /nix/store
       '';
     in
@@ -72,6 +72,7 @@ in
 
       systemd.tmpfiles.rules = [
         "d ${queue} 0750 attic-upload attic-upload - -"
+        "d ${queue}-deferred 0750 attic-upload attic-upload - -"
         "d /run/attic-uploader/attic 0755 root root - -"
         "L+ /run/attic-uploader/attic/config.toml - - - - ${config.sops.templates."attic-client.toml".path}"
       ];
