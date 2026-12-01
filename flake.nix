@@ -74,6 +74,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    game-chat-mix = {
+      url = "github:Shochraos/game-chat-mix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     danksearch = {
       url = "github:AvengeMedia/danksearch";
       inputs.nixpkgs.follows = "nixpkgs";

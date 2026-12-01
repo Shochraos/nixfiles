@@ -398,6 +398,26 @@
         "type": "github"
       }
     },
+    "game-chat-mix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795172690,
+        "narHash": "sha256-X35D4KZ3d94bWQ3R+d6fiKPNyrC+B3cfHl8eE4Nh/PY=",
+        "owner": "Shochraos",
+        "repo": "game-chat-mix",
+        "rev": "6bae33aad11bd5c6b549008e8a511cfb1f982b93",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Shochraos",
+        "repo": "game-chat-mix",
+        "type": "github"
+      }
+    },
     "git-hooks-nix": {
       "inputs": {
         "flake-compat": "flake-compat_2",
@@ -821,6 +841,7 @@
         "dux-mirror": "dux-mirror",
         "flake-parts": "flake-parts",
         "flyline": "flyline",
+        "game-chat-mix": "game-chat-mix",
         "git-hooks-nix": "git-hooks-nix",
         "hermes-agent": "hermes-agent",
         "hermes-prompt-refiner": "hermes-prompt-refiner",

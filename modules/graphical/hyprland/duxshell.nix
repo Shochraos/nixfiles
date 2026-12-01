@@ -201,14 +201,10 @@ in
           enableAudioWavelength = true;
           enableCalendarEvents = true;
 
+          managePluginSettings = true;
           plugins = {
             calculator.enable = true;
             dankKDEConnect.enable = true;
-            dankTodoman.enable = true;
-            dankCalendarAgenda = {
-              enable = true;
-              settings.lookAheadDays = 7;
-            };
           }
           // builtins.mapAttrs (
             _: plugin: if plugin ? src then plugin // { src = lib.mkForce plugin.src; } else plugin
@@ -360,6 +356,37 @@ in
                 id = "builtin_vpn";
                 enabled = true;
                 width = 50;
+              }
+            ];
+
+            dashCards = [
+              {
+                id = "calendar";
+                w = 6;
+                h = 5;
+                col = 0;
+                row = 1;
+              }
+              {
+                id = "clock";
+                w = 2;
+                h = 1;
+                col = 0;
+                row = 0;
+              }
+              {
+                id = "sysmon";
+                w = 2;
+                h = 1;
+                col = 2;
+                row = 0;
+              }
+              {
+                id = "network";
+                w = 2;
+                h = 1;
+                col = 4;
+                row = 0;
               }
             ];
 
