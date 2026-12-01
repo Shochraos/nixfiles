@@ -29,6 +29,7 @@ in
         config = {
           vo = "gpu-next";
           target-colorspace-hint = "yes";
+          target-colorspace-hint-mode = "source";
           osc = "no";
           border = "no";
         };
