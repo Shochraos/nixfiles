@@ -362,26 +362,6 @@
         "type": "github"
       }
     },
-    "flyline": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1794862010,
-        "narHash": "sha256-ZK8qhsQ6FFCzGSQ/eaT/l3zSYe2UP/v/bmv8zPNwgTs=",
-        "owner": "HalFrgrd",
-        "repo": "flyline",
-        "rev": "bc658cff3919d6917986253be02ba1588a6843a3",
-        "type": "github"
-      },
-      "original": {
-        "owner": "HalFrgrd",
-        "repo": "flyline",
-        "type": "github"
-      }
-    },
     "fromYaml": {
       "flake": false,
       "locked": {
@@ -840,7 +820,6 @@
         "dms-plugin-registry": "dms-plugin-registry",
         "dux-mirror": "dux-mirror",
         "flake-parts": "flake-parts",
-        "flyline": "flyline",
         "game-chat-mix": "game-chat-mix",
         "git-hooks-nix": "git-hooks-nix",
         "hermes-agent": "hermes-agent",

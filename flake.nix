@@ -102,11 +102,6 @@
       inputs.home-manager.follows = "home-manager";
     };
 
-    flyline = {
-      url = "github:HalFrgrd/flyline";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     ### Agents ###
     hermes-agent = {
       url = "github:NousResearch/hermes-agent/main";

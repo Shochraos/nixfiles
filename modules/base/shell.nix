@@ -1,4 +1,4 @@
-{ inputs, config, ... }:
+{ config, ... }:
 let
   inherit (config) assets;
 in
@@ -9,7 +9,7 @@ in
       let
         btopConfig = fromTOML (builtins.readFile assets.btopConf);
 
-        flyline = pkgs.callPackage "${inputs.flyline}/nix/package.nix" { };
+        inherit (pkgs) flyline;
       in
       {
         home.packages = with pkgs; [
