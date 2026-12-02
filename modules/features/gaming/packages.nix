@@ -21,6 +21,7 @@ in
         services.udev.extraRules = ''
           SUBSYSTEM=="input", ATTRS{idVendor}=="36b0", ATTRS{idProduct}=="3002", ENV{ID_INPUT_JOYSTICK}=="?*", ENV{ID_INPUT_JOYSTICK}=""
           SUBSYSTEM=="input", ATTRS{idVendor}=="36b0", ATTRS{idProduct}=="3002", KERNEL=="js[0-9]*", MODE="0000", ENV{ID_INPUT_JOYSTICK}=""
+          KERNEL=="hidraw*", ATTRS{idVendor}=="24ae", MODE="0666", TAG+="uaccess"
         '';
 
         host.matugen.templates.amethyst = {
