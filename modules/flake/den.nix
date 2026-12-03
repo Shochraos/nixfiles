@@ -59,6 +59,7 @@
     lgtv
     #mp3tag
     crypto
+    podman
   ];
 
   den.aspects.solas.includes = with den.aspects; [
@@ -73,6 +74,7 @@
     ai-harness
     gamedev
     mounts
+    podman
   ];
 
   den.aspects.seere.includes = with den.aspects; [
