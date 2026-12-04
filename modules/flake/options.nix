@@ -88,7 +88,7 @@ in
                 primary = mkOption {
                   type = types.bool;
                   default = false;
-                  description = "Output is this host's primary display. At most one entry may set it. Consumed by duxshell, which pins the bar to it; with no primary the bar spans every output.";
+                  description = "Output is this host's primary display. At most one entry may set it. Consumed by duxshell, which pins the bar to it; with no primary the bar spans every output. Also set as the XWayland RandR primary, which Wine and other X11 games use as their main display.";
                 };
                 hdr = mkOption {
                   type = types.bool;
