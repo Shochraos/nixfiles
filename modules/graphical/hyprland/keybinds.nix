@@ -164,13 +164,13 @@
           }
           {
             _args = [
-              "code:${toString osConfig.host.hyprland.screenshotKeycode}"
+              "Print"
               (lua "hl.dsp.exec_cmd('dms screenshot --no-file')")
             ];
           }
           {
             _args = [
-              "SUPER + code:${toString osConfig.host.hyprland.screenshotKeycode}"
+              "Pause"
               (lua "hl.dsp.exec_cmd('dms screenshot')")
             ];
           }
