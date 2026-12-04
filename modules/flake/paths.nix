@@ -63,7 +63,6 @@ in
       mp3tag = ../../pkgs/mp3tag/package.nix;
       rea = ../../pkgs/rea/package.nix;
       token2KeyManager = ../../pkgs/token2-key-manager/package.nix;
-      unslothLlamaCpp = ../../pkgs/unsloth-llama-cpp/package.nix;
     };
   };
 }
