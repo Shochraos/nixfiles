@@ -5,6 +5,9 @@ in
 {
   den.aspects.gaming.nixos =
     { pkgs, ... }:
+    let
+      protonPackages = inputs.custom-proton-nix.packages.${pkgs.stdenv.hostPlatform.system};
+    in
     {
       nixpkgs.overlays = [
         (_: prev: {
@@ -27,6 +30,11 @@ in
         enable = true;
         package = pkgs.steamWithMillennium.override { extraArgs = "-pipewire"; };
         remotePlay.openFirewall = true;
+        extraCompatPackages = [
+          protonPackages.proton-cachyos-v3
+          protonPackages.proton-cachyos-nightly-v3
+          protonPackages.dw-proton
+        ];
       };
       programs.gamescope = {
         enable = true;
@@ -127,11 +135,6 @@ in
       ...
     }:
     let
-      proton-cachyos-v3 =
-        inputs.custom-proton-nix.packages.${pkgs.stdenv.hostPlatform.system}.proton-cachyos-v3;
-      proton-cachyos-nightly-v3 =
-        inputs.custom-proton-nix.packages.${pkgs.stdenv.hostPlatform.system}.proton-cachyos-nightly-v3;
-      dw-proton = inputs.custom-proton-nix.packages.${pkgs.stdenv.hostPlatform.system}.dw-proton;
       drsSettings = lib.concatStringsSep "," [
         "ngx_dlss_sr_override=on"
         "ngx_dlss_sr_override_render_preset_selection=render_preset_m"
@@ -201,13 +204,6 @@ in
         VKD3D_FRAME_RATE = "137";
         DXVK_NVAPI_DRS_SETTINGS = drsSettings;
         VKD3D_CONFIG = "descriptor_heap";
-        STEAM_EXTRA_COMPAT_TOOLS_PATHS =
-          lib.concatMapStringsSep ":" (tool: "${tool}/share/steam/compatibilitytools.d")
-            [
-              proton-cachyos-v3
-              proton-cachyos-nightly-v3
-              dw-proton
-            ];
       };
 
       xdg.autostart = {
