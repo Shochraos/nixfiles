@@ -110,11 +110,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794632831,
-        "narHash": "sha256-wUCFtb9WfvWzPDekY2msIi31osH9le5Oz4x7tTi5D7c=",
+        "lastModified": 1796508256,
+        "narHash": "sha256-wvneYroidjVh9pUyskI+9uIqpFA+Cyh6PWzBwg6/gjQ=",
         "owner": "Shochraos",
         "repo": "custom-proton-nix",
-        "rev": "435c0686b249b0d1a355f8cb567a5bf71df9c165",
+        "rev": "ce20e456c0c0497fed82032810b494ab035ca40f",
         "type": "github"
       },
       "original": {

@@ -129,6 +129,8 @@ in
     let
       proton-cachyos-v3 =
         inputs.custom-proton-nix.packages.${pkgs.stdenv.hostPlatform.system}.proton-cachyos-v3;
+      proton-cachyos-nightly-v3 =
+        inputs.custom-proton-nix.packages.${pkgs.stdenv.hostPlatform.system}.proton-cachyos-nightly-v3;
       dw-proton = inputs.custom-proton-nix.packages.${pkgs.stdenv.hostPlatform.system}.dw-proton;
       drsSettings = lib.concatStringsSep "," [
         "ngx_dlss_sr_override=on"
@@ -199,7 +201,13 @@ in
         VKD3D_FRAME_RATE = "137";
         DXVK_NVAPI_DRS_SETTINGS = drsSettings;
         VKD3D_CONFIG = "descriptor_heap";
-        STEAM_EXTRA_COMPAT_TOOLS_PATHS = "${proton-cachyos-v3}/share/steam/compatibilitytools.d:${dw-proton}/share/steam/compatibilitytools.d";
+        STEAM_EXTRA_COMPAT_TOOLS_PATHS =
+          lib.concatMapStringsSep ":" (tool: "${tool}/share/steam/compatibilitytools.d")
+            [
+              proton-cachyos-v3
+              proton-cachyos-nightly-v3
+              dw-proton
+            ];
       };
 
       xdg.autostart = {
