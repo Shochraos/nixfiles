@@ -9,7 +9,7 @@ in
     includes = [ den.aspects.docker ];
 
     nixos =
-      { config, ... }:
+      { config, lib, ... }:
       let
         hostKeyPath = config.sops.secrets.${apiKeySecret}.path;
       in
@@ -23,7 +23,10 @@ in
 
         systemd.tmpfiles.rules = [ "d ${dataDir} 0750 root root -" ];
 
-        systemd.services.strata.after = [ "nvidia-container-toolkit-cdi-generator.service" ];
+        systemd.services.strata = {
+          after = [ "nvidia-container-toolkit-cdi-generator.service" ];
+          serviceConfig.Restart = lib.mkForce "no";
+        };
 
         virtualisation.oci-containers = {
           backend = "docker";
@@ -41,6 +44,7 @@ in
               CONTEXT = "256k";
               KV = "int8";
               VISION = "off";
+              DRAFTING = "off";
               API_KEY_FILE = containerKeyPath;
             };
             extraOptions = [
