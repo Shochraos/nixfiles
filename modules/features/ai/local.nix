@@ -1,65 +1,53 @@
-{ config, den, ... }:
+{ den, ... }:
+let
+  dataDir = "/var/lib/strata";
+in
 {
   den.aspects.ai-local = {
-    includes = [
-      (den.batteries.unfree [
-        "cccl"
-        "cuda_compat"
-        "cuda_crt"
-        "cuda_cudart"
-        "cuda_nvcc"
-        "cuda_nvrtc"
-        "libcublas"
-        "libnvvm"
-      ])
-    ];
+    includes = [ den.aspects.docker ];
 
-    provides.to-users.homeManager =
-      { lib, pkgs, ... }:
-      let
-        llama-cpp = pkgs.callPackage config.packageSources.unslothLlamaCpp { };
-        inklingModel = pkgs.fetchurl {
-          url = "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF/resolve/8078d149286eec7193795413b9e0643da6d11fa1/Inkling-2-Mini-UD-Q4_K_XL.gguf";
-          hash = "sha256-5kJ2ZW8HLpshl6YXI2Z8vbcdpmpxb/2WblcsIQiPPNM=";
-        };
+    nixos = {
+      hardware.nvidia-container-toolkit.enable = true;
 
-        llamaServerArgs = [
-          "--model ${inklingModel}"
-          "--alias inkling-2-mini"
-          "--host 127.0.0.1"
-          "--port 8080"
-          "--jinja"
-          "--ctx-size 262144"
-          "--parallel 1"
-          "--cache-type-k q8_0"
-          "--cache-type-v q8_0"
-          "--device CUDA0"
-          "--n-gpu-layers 99"
-          "--fit off"
-          "--flash-attn on"
-          "--ubatch-size 512"
-          "--reasoning-effort low"
-          "--temp 1.0"
-          "--top-p 1.0"
-          "--top-k 0"
-          "--min-p 0.0"
-        ];
-      in
-      {
-        home.packages = [ llama-cpp ];
+      systemd.tmpfiles.rules = [ "d ${dataDir} 0750 root root -" ];
 
-        systemd.user.services.llama-server = {
-          Unit = {
-            Description = "Inkling 2 Mini inference server";
-            After = [ "network-online.target" ];
+      systemd.services.strata.after = [ "nvidia-container-toolkit-cdi-generator.service" ];
+
+      virtualisation.oci-containers = {
+        backend = "docker";
+
+        containers.strata = {
+          image = "ghcr.io/niko1221/strata:0.2.27-cuda13@sha256:4a887b3c4c39554aa92cea5318de58a15acd87a6743bdb59e5d4733d072ccf34";
+          serviceName = "strata";
+          autoStart = false;
+          ports = [ "127.0.0.1:8080:8080" ];
+          volumes = [ "${dataDir}:/data" ];
+          devices = [ "nvidia.com/gpu=all" ];
+          environment = {
+            FAMILY = "qwen4-35b-a3b";
+            MODEL = "Balanced";
+            CONTEXT = "256k";
+            KV = "int8";
+            VISION = "off";
           };
-          Service = {
-            Type = "simple";
-            ExecStart = "${lib.getExe llama-cpp} ${lib.concatStringsSep " " llamaServerArgs}";
-            Restart = "on-failure";
-            RestartSec = 5;
-          };
+          extraOptions = [
+            "--ulimit=memlock=-1:-1"
+            "--shm-size=2g"
+            "--stop-timeout=100"
+          ];
         };
       };
+
+      security.polkit.extraConfig = ''
+        polkit.addRule(function (action, subject) {
+          if (action.id == "org.freedesktop.systemd1.manage-units" &&
+              action.lookup("unit") == "strata.service" &&
+              ["start", "stop", "restart"].indexOf(action.lookup("verb")) >= 0 &&
+              subject.isInGroup("docker")) {
+            return polkit.Result.YES;
+          }
+        });
+      '';
+    };
   };
 }
