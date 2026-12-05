@@ -44,7 +44,7 @@ in
               CONTEXT = "256k";
               KV = "int8";
               VISION = "off";
-              DRAFTING = "off";
+              STRATA_SET = "vram-reserve=2048";
               API_KEY_FILE = containerKeyPath;
             };
             extraOptions = [
