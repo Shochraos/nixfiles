@@ -4,13 +4,11 @@
     includes = [
       (den.batteries.unfree [
         "discord"
-        "discord-unwrapped"
       ])
     ];
     provides.to-users.homeManager =
       {
         config,
-        pkgs,
         osConfig,
         ...
       }:
@@ -19,9 +17,6 @@
         programs.nixcord = {
           enable = true;
           discord = {
-            package = pkgs.discord // {
-              override = args: pkgs.discord.override (removeAttrs args [ "branch" ]);
-            };
             equicord.enable = true;
             openASAR.enable = false;
           };
