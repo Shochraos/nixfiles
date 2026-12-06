@@ -50,8 +50,8 @@
     gaming
     research-project
     ai-harness
+    ai-rea
     ai-local
-    #ai-stt
     irc
     media
     mounts
