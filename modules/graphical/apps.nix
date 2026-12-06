@@ -4,7 +4,12 @@ let
 in
 {
   den.aspects.apps = {
-    nixos.services.pcscd.enable = true;
+    nixos =
+      { pkgs, ... }:
+      {
+        services.pcscd.enable = true;
+        services.udev.packages = [ (pkgs.callPackage packageSources.keyroost { }) ];
+      };
 
     provides.to-users.homeManager =
       {
@@ -25,6 +30,8 @@ in
           pkgs.gnome-text-editor
           pkgs.loupe
           pkgs.evince
+          pkgs.otpclient
+          (pkgs.callPackage packageSources.keyroost { })
           (pkgs.callPackage packageSources.token2KeyManager { })
         ];
 
