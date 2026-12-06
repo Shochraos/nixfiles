@@ -184,7 +184,7 @@ index 61fb7c4eb66ff2fd2216c46af7ee5b908105382b..8f844406be4f6cdc4f35186afc155ebe
  
              return
            }
-@@ -1145,27 +1173,29 @@ function ModelFamilyRow({
+@@ -1206,27 +1234,29 @@ function ModelFamilyRow({
              outline otherwise. Its click never reaches the row, so starring
              neither selects the model nor closes the menu. Not a tab stop —
              the search field owns keyboard focus (Shift+Enter stars). */}
@@ -195,7 +195,7 @@ index 61fb7c4eb66ff2fd2216c46af7ee5b908105382b..8f844406be4f6cdc4f35186afc155ebe
 -            className={cn(
 -              '-mx-0.5 grid size-4 shrink-0 place-items-center rounded-sm transition-colors duration-100 hover:text-foreground hover:transition-none',
 -              favorite
--                ? 'text-(--ui-text-secondary)'
+-                ? 'text-(--ui-text-primary)'
 -                : 'text-(--ui-text-quaternary) group-hover/model:text-(--ui-text-tertiary) group-hover/model:transition-none group-data-[kb-active]/model:text-(--ui-text-tertiary)'
 -            )}
 -            onClick={event => {
@@ -217,7 +217,7 @@ index 61fb7c4eb66ff2fd2216c46af7ee5b908105382b..8f844406be4f6cdc4f35186afc155ebe
 +              className={cn(
 +                '-mx-0.5 grid size-4 shrink-0 place-items-center rounded-sm transition-colors duration-100 hover:text-foreground hover:transition-none',
 +                favorite
-+                  ? 'text-(--ui-text-secondary)'
++                  ? 'text-(--ui-text-primary)'
 +                  : 'text-(--ui-text-quaternary) group-hover/model:text-(--ui-text-tertiary) group-hover/model:transition-none group-data-[kb-active]/model:text-(--ui-text-tertiary)'
 +              )}
 +              onClick={event => {
@@ -232,16 +232,17 @@ index 61fb7c4eb66ff2fd2216c46af7ee5b908105382b..8f844406be4f6cdc4f35186afc155ebe
 +            </button>
 +          </Tip>
 +        )}
-         <span className={cn('flex min-w-0 flex-1 items-center gap-1.5', limit.tone)}>
+         <span className={cn('flex min-w-28 flex-1 items-center gap-1.5', limit.tone)}>
            {decoration.icon !== undefined ? <ModelMenuRowIcon icon={decoration.icon} /> : null}
            <span className="min-w-0 truncate">
-@@ -1198,25 +1228,27 @@ function ModelFamilyRow({
-           </ModelChip>
-         ))}
+@@ -1267,26 +1297,28 @@ function ModelFamilyRow({
+           </span>
+         ) : null}
          {isCurrent ? <Codicon className="text-foreground" name="check" size="0.75rem" /> : null}
 -      </DropdownMenuSubTrigger>
 -      <ModelEditSubmenu
 -        canDisableReasoning={caps?.can_disable_reasoning ?? undefined}
+-        contextControl={contextControl}
 -        daybreak={daybreak}
 -        defaultEffort={defaultEffort}
 -        effort={effEffort}
@@ -262,6 +263,7 @@ index 61fb7c4eb66ff2fd2216c46af7ee5b908105382b..8f844406be4f6cdc4f35186afc155ebe
 +      {!selectionOnly && (
 +        <ModelEditSubmenu
 +          canDisableReasoning={caps?.can_disable_reasoning ?? undefined}
++          contextControl={contextControl}
 +          daybreak={daybreak}
 +          defaultEffort={defaultEffort}
 +          effort={effEffort}
