@@ -30,7 +30,6 @@ in
           pkgs.gnome-text-editor
           pkgs.loupe
           pkgs.evince
-          pkgs.otpclient
           (pkgs.callPackage packageSources.keyroost { })
           (pkgs.callPackage packageSources.token2KeyManager { })
         ];
