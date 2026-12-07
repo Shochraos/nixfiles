@@ -489,11 +489,11 @@
     "hermes-prompt-refiner": {
       "flake": false,
       "locked": {
-        "lastModified": 1795081675,
-        "narHash": "sha256-SGGiKdImTMfB7TNAgG7nbQMM5qAX/3fxcM8JBlrzl34=",
+        "lastModified": 1796647768,
+        "narHash": "sha256-+M5UmS/ka6AC47ooYynokmuUfVlm1TY8NuBXRSA3/zM=",
         "owner": "Shochraos",
         "repo": "hermes-prompt-refiner-plugin",
-        "rev": "e5f1687be08de210ab5a6ae897306a352c4d47bd",
+        "rev": "236c10236b0a10eafc30dfd4636bb13ec60016fb",
         "type": "github"
       },
       "original": {
