@@ -354,7 +354,7 @@ in
         keepassxc = {
           database = mkOption {
             type = types.nullOr types.str;
-            default = "/mnt/nextcloud/Security/KeePass/Vault.kdbx";
+            default = "/mnt/nextcloud/Security/KeePass/Passwords.kdbx";
             description = "Absolute path of the .kdbx database unlocked automatically at login through --pw-stdin from the sops secret keepassxc/master-password; null keeps the stock autostart entry.";
           };
           settings = mkOption {
