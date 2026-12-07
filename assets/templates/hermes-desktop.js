@@ -125,6 +125,8 @@ export default {
             --portal-raw-accent-ink-light: var(--theme-primary);
             --portal-raw-accent-ink-dark: var(--theme-primary);
             --portal-raw-navy-channels: 19 19 19;
+            --portal-composer-cta-fill: var(--portal-surface-brand);
+            --portal-composer-cta-ink: var(--portal-text-on-brand);
             --portal-surface-brand-pressed: color-mix(in srgb, var(--portal-surface-brand) 80%, var(--ui-base));
             --portal-surface-brand-tile-hover: color-mix(in srgb, var(--portal-surface-brand) 85%, var(--ui-base));
             --portal-surface-brand-tile-pressed: color-mix(in srgb, var(--portal-surface-brand) 70%, var(--ui-base));
