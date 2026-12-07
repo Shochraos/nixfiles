@@ -171,7 +171,7 @@
         };
         settings = {
           gestures = {
-            workspace_swipe_invert = false;
+            workspace_swipe_invert = true;
             workspace_swipe_use_r = true;
           };
         };
@@ -287,7 +287,6 @@
           1
           2
           3
-          4
         ];
       };
 
