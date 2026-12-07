@@ -7,13 +7,11 @@
       in
       {
         sops.secrets = {
-          "ssh/private-git" = { };
           "ssh/uni-git" = { };
           "git/url-rewrites".owner = "shochraos";
           "git/github/email" = { };
           "git/non-github/name" = { };
           "git/non-github/email" = { };
-          "git/private-git" = { };
         };
 
         sops.templates."ssh-secret-hosts" = {
@@ -22,11 +20,6 @@
             Host ${config.sops.placeholder."ssh/uni-git"}
               AddKeysToAgent yes
               IdentityFile ${gitKey}
-
-            Host ${config.sops.placeholder."ssh/private-git"}
-              AddKeysToAgent yes
-              IdentityFile ${gitKey}
-              Port 2222
           '';
         };
 
@@ -63,14 +56,11 @@
                 ]
               );
             nonGithubIdentity = config.sops.templates."git-non-github-identity".path;
-            githubIdentity = config.sops.templates."git-github-identity".path;
           in
           {
             owner = "shochraos";
             content =
-              hostBlocks nonGithubIdentity "codeberg.org"
-              + hostBlocks nonGithubIdentity "git-ce.rwth-aachen.de"
-              + hostBlocks githubIdentity config.sops.placeholder."git/private-git";
+              hostBlocks nonGithubIdentity "codeberg.org" + hostBlocks nonGithubIdentity "git-ce.rwth-aachen.de";
           };
       };
 
