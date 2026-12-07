@@ -72,7 +72,7 @@ export default {
           userBubbleBorder: '#373737'
         },
         customCSS: `
-          :root[data-hermes-theme='matugen-desktop'] [data-slot='composer-surface'] button.bg-foreground.text-background {
+          :root[data-hermes-theme='matugen-desktop']:not([data-shell='portal']) [data-slot='composer-surface'] button.bg-foreground.text-background {
             background-color: var(--dt-primary);
             color: var(--dt-primary-foreground);
 
@@ -115,6 +115,28 @@ export default {
             --dt-secondary: var(--ui-control-active-background);
             --dt-accent: var(--ui-control-active-background);
             --ui-selection-background: color-mix(in srgb, var(--theme-primary) 38%, transparent);
+          }
+
+          :root[data-shell='portal'][data-custom-skin][data-hermes-theme='matugen-desktop'] {
+            --portal-raw-blue: var(--theme-primary);
+            --portal-raw-blue-ink-dark: var(--theme-primary);
+            --portal-raw-accent: var(--theme-primary);
+            --portal-raw-accent-on: var(--dt-primary-foreground);
+            --portal-raw-accent-ink-light: var(--theme-primary);
+            --portal-raw-accent-ink-dark: var(--theme-primary);
+            --portal-raw-navy-channels: 19 19 19;
+            --portal-surface-brand-pressed: color-mix(in srgb, var(--portal-surface-brand) 80%, var(--ui-base));
+            --portal-surface-brand-tile-hover: color-mix(in srgb, var(--portal-surface-brand) 85%, var(--ui-base));
+            --portal-surface-brand-tile-pressed: color-mix(in srgb, var(--portal-surface-brand) 70%, var(--ui-base));
+            --portal-spectrum-red: {{colors.secondary.light.hex}};
+            --portal-spectrum-yellow: {{colors.tertiary.light.hex}};
+            --portal-font-display: var(--dt-font-sans);
+            --portal-font-body: var(--dt-font-sans);
+          }
+
+          :root[data-shell='portal'][data-custom-skin][data-hermes-theme='matugen-desktop'][data-hermes-mode='dark'] {
+            --portal-spectrum-red: {{colors.secondary.dark.hex}};
+            --portal-spectrum-yellow: {{colors.tertiary.dark.hex}};
           }
         `
       }
