@@ -42,6 +42,7 @@
                 config.assets.hermesDesktopSelectionOnlyPatch
                 config.assets.hermesDesktopRefinerTitlePatch
                 config.assets.hermesDesktopContextMeterPatch
+                config.assets.hermesDesktopPhotoOrbBackgroundPatch
               ];
               patchFlags = (previous.patchFlags or [ "-p1" ]) ++ [ "--fuzz=0" ];
             });

@@ -1,0 +1,13 @@
+--- a/apps/desktop/src/components/ui/agent-orb.css
++++ b/apps/desktop/src/components/ui/agent-orb.css
+@@ -55,6 +55,10 @@
+   object-fit: cover;
+ }
+ 
++.portal-agent-orb:has(> .portal-agent-orb-photo) {
++  background-color: transparent;
++}
++
+ /* Orb artwork & mask picker shared by Agent Settings and Bot Mode dialogs. */
+ .portal-orb-picker {
+   display: flex;
