@@ -187,6 +187,7 @@
                       "forcegid"
                       "vers=3.1.1"
                       "posix"
+                      "noperm"
                       "seal"
                       "cache=strict"
                       "nosuid"
