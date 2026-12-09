@@ -35,11 +35,14 @@ in
       };
     in
     {
-      wayland.windowManager.hyprland.extraConfig = ''
-        local hdr_state = os.getenv("XDG_RUNTIME_DIR") .. "/nixfiles-hdr/state.lua"
-        local hdr_loader = loadfile(hdr_state)
-        if hdr_loader then hdr_loader() end
-      '';
+      wayland.windowManager.hyprland = {
+        settings.config.render.cm_auto_hdr = 0;
+        extraConfig = ''
+          local hdr_state = os.getenv("XDG_RUNTIME_DIR") .. "/nixfiles-hdr/state.lua"
+          local hdr_loader = loadfile(hdr_state)
+          if hdr_loader then hdr_loader() end
+        '';
+      };
 
       systemd.user.services.hdr-state = {
         Unit = {
