@@ -80,6 +80,7 @@
   den.aspects.seere.includes = with den.aspects; [
     base
     dns-server
+    home-assistant
     reverse_proxy
   ];
   den.aspects.sitri.includes = with den.aspects; [
