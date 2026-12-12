@@ -39,6 +39,10 @@
       };
 
       boot.kernelParams = [ "nvme_core.default_ps_max_latency_us=0" ];
+      networking.networkmanager.settings.connection-enp14s0 = {
+        match-device = "interface-name:enp14s0";
+        "ethernet.wake-on-lan" = 64;
+      };
       services.openssh.enable = true;
       networking.firewall.interfaces."en+".allowedTCPPorts = [ 22 ];
       users.users.shochraos.openssh.authorizedKeys.keys = [
