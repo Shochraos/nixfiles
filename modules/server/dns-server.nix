@@ -119,6 +119,7 @@
                     "autobrr"
                     "cloud"
                     "hermes"
+                    "home"
                     "immich"
                     "jellyfin"
                     "komga"
