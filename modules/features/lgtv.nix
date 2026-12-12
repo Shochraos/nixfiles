@@ -17,13 +17,13 @@ in
       in
       {
         sops.secrets = {
-          "lgtv/mac" = { };
+          "mac/lgtv" = { };
         };
 
         sops.templates."lgtv.env" = {
           owner = "shochraos";
           content = ''
-            LGTV_MAC=${config.sops.placeholder."lgtv/mac"}
+            LGTV_MAC=${config.sops.placeholder."mac/lgtv"}
             LGTV_IP=192.168.30.6
           '';
         };

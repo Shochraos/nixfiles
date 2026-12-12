@@ -6,8 +6,8 @@
     in
     {
       sops.secrets = {
-        "azazel/mac" = { };
-        "lgtv/mac" = { };
+        "mac/azazel" = { };
+        "mac/lgtv" = { };
       };
 
       sops.templates."home-assistant-secrets.yaml" = {
@@ -16,8 +16,8 @@
         mode = "0400";
         restartUnits = [ "home-assistant.service" ];
         content = ''
-          azazel_mac: ${config.sops.placeholder."azazel/mac"}
-          lgtv_mac: ${config.sops.placeholder."lgtv/mac"}
+          azazel_mac: ${config.sops.placeholder."mac/azazel"}
+          lgtv_mac: ${config.sops.placeholder."mac/lgtv"}
         '';
       };
 
