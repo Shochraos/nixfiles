@@ -142,6 +142,11 @@
                   ipv6 = [ ];
                   aliases = [ ];
                 };
+                inuvart = {
+                  ipv4 = [ "192.168.30.6" ];
+                  ipv6 = [ "fdba:457d:2cbe:30:6245:e8ff:fe1e:b540" ];
+                  aliases = [ ];
+                };
                 solas = {
                   ipv4 = [
                     "192.168.20.5"
