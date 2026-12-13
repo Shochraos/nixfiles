@@ -118,6 +118,7 @@
                     "attic"
                     "autobrr"
                     "cloud"
+                    "glasstop"
                     "hermes"
                     "home"
                     "immich"
@@ -130,6 +131,7 @@
                     "stash"
                     "unraid"
                     "usenet"
+                    "unifi"
                   ];
                 };
                 azazel = {
@@ -168,7 +170,7 @@
                   ipv6 = [ "fdba:457d:2cbe:10:da59:8116:2311:7e94" ];
                   aliases = [ "dns2" ];
                 };
-                unifi = {
+                zavebe = {
                   ipv4 = [ "192.168.1.1" ];
                   ipv6 = [ "fdba:457d:2cbe:1::1" ];
                   aliases = [ ];
