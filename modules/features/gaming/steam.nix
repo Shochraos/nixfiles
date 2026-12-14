@@ -42,17 +42,8 @@ in
     };
 
   den.aspects.gaming.provides.to-users.nixos =
-    {
-      config,
-      lib,
-      pkgs,
-
-      utils,
-      ...
-    }:
+    { lib, pkgs, ... }:
     let
-      vrcompositorLauncher = "${config.users.users.shochraos.home}/.local/share/Steam/steamapps/common/SteamVR/bin/linux64/vrcompositor-launcher";
-
       millenniumColorReseed = pkgs.writeShellApplication {
         name = "millennium-colors-reseed";
         runtimeInputs = [
@@ -84,35 +75,6 @@ in
       };
     in
     {
-      security.pam.loginLimits = [
-        {
-          domain = "shochraos";
-          item = "rtprio";
-          type = "-";
-          value = 95;
-        }
-      ];
-
-      systemd.services.steamvr-cap-sys-nice = {
-        description = "Give SteamVR's vrcompositor-launcher the cap_sys_nice its setup checks for";
-        wantedBy = [ "multi-user.target" ];
-        serviceConfig.Type = "oneshot";
-        serviceConfig.ExecStart = utils.escapeSystemdExecArgs [
-          "${pkgs.python3}/bin/python3"
-          assets.steamvrCapabilitiesScript
-          "--user"
-          "shochraos"
-          "--libcap"
-          "${lib.getLib pkgs.libcap}/lib/libcap.so.2"
-          vrcompositorLauncher
-        ];
-      };
-      systemd.paths.steamvr-cap-sys-nice = {
-        description = "Restore SteamVR launcher capability after installation or replacement";
-        wantedBy = [ "multi-user.target" ];
-        pathConfig.PathChanged = vrcompositorLauncher;
-      };
-
       host.matugen.templates.steam = {
         input_path = assets.steamTemplate;
         output_path = "~/.steam/steam/millennium/themes/simply-dark/colors.css";
@@ -127,7 +89,6 @@ in
 
   den.aspects.gaming.provides.to-users.homeManager =
     {
-      config,
       lib,
       osConfig,
       pkgs,
@@ -140,40 +101,6 @@ in
         "ngx_dlss_rr_override=on"
         "ngx_dlss_rr_override_render_preset_selection=render_preset_f"
       ];
-
-      steamvrFacetRenderer = pkgs.writeShellApplication {
-        name = "steamvr-facet-renderer";
-        runtimeInputs = [
-          pkgs.coreutils
-          pkgs.jq
-        ];
-        text = ''
-          settings="''${STEAMVR_SETTINGS:-${config.home.homeDirectory}/.local/share/Steam/config/steamvr.vrsettings}"
-
-          if [ ! -f "$settings" ]; then
-            exit 0
-          fi
-
-          if ! current="$(jq -r '.steamvr.useFacetRenderer // false' "$settings" 2>/dev/null)"; then
-            echo "steamvr-facet-renderer: $settings is not valid JSON, leaving it untouched" >&2
-            exit 0
-          fi
-
-          if [ "$current" = "true" ]; then
-            exit 0
-          fi
-
-          if ! merged="$(jq '.steamvr = ((.steamvr // {}) + {useFacetRenderer: true})' "$settings" 2>/dev/null)"; then
-            echo "steamvr-facet-renderer: could not merge into $settings, leaving it untouched" >&2
-            exit 0
-          fi
-
-          merged_file="$(mktemp "''${settings}.XXXXXX")"
-          printf '%s\n' "$merged" > "$merged_file"
-          chmod --reference="$settings" "$merged_file"
-          mv "$merged_file" "$settings"
-        '';
-      };
 
       remotePlayWrapper = pkgs.writeShellApplication {
         name = "remote";
@@ -190,10 +117,6 @@ in
         remotePlayWrapper
       ];
 
-      home.activation.steamvrFacetRenderer = lib.hm.dag.entryAfter [
-        "writeBoundary"
-      ] "run ${lib.getExe steamvrFacetRenderer}";
-
       home.sessionVariables = {
         PROTON_ENABLE_WAYLAND = "1";
         PROTON_DLSS_UPGRADE = "1";
@@ -208,16 +131,5 @@ in
       xdg.autostart = {
         entries = lib.optional (builtins.elem "steam" osConfig.host.autostart) "${osConfig.programs.steam.package}/share/applications/steam.desktop";
       };
-
-      xdg.configFile."openxr/1/active_runtime.json".text = ''
-        {
-           "file_format_version": "1.0.0",
-            "runtime": {
-            "VALVE_runtime_is_steamvr": true,
-            "library_path": "${config.home.homeDirectory}/.local/share/Steam/steamapps/common/SteamVR/bin/linux64/vrclient.so",
-            "name": "SteamVR"
-            }
-        }
-      '';
     };
 }

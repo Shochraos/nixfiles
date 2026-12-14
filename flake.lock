@@ -362,6 +362,28 @@
         "type": "github"
       }
     },
+    "frame-shell": {
+      "inputs": {
+        "host-monado": "host-monado",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796420911,
+        "narHash": "sha256-7DTB67S0AbkWyHepOnrSuA/qcQHSndfod++uW+VHM+8=",
+        "owner": "konsti219",
+        "repo": "frame-shell",
+        "rev": "2302c6f3eb33122f58f829533ba845575c44e95d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "konsti219",
+        "ref": "v0.2.1",
+        "repo": "frame-shell",
+        "type": "github"
+      }
+    },
     "fromYaml": {
       "flake": false,
       "locked": {
@@ -563,6 +585,23 @@
         "owner": "nix-community",
         "ref": "release-26.11",
         "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "host-monado": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794927050,
+        "narHash": "sha256-+4boTpB/g5E8fvlMHg12DHCi/V/uzIaPe2at7QRFmx4=",
+        "owner": "konsti219",
+        "repo": "frame-monado",
+        "rev": "c9e3351577ab646e142c34cd76a14ef91e263d6f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "konsti219",
+        "ref": "wivrn",
+        "repo": "frame-monado",
         "type": "github"
       }
     },
@@ -820,6 +859,7 @@
         "dms-plugin-registry": "dms-plugin-registry",
         "dux-mirror": "dux-mirror",
         "flake-parts": "flake-parts",
+        "frame-shell": "frame-shell",
         "game-chat-mix": "game-chat-mix",
         "git-hooks-nix": "git-hooks-nix",
         "hermes-agent": "hermes-agent",
