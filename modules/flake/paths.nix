@@ -50,7 +50,6 @@ in
       samrewrittenIcon = ../../assets/icons/samrewritten.png;
       sopsFile = ../../secrets/secrets.yaml;
       spotifastTemplate = ../../assets/templates/spotifast.json.j2;
-      steamvrCapabilitiesScript = ../../assets/scripts/steamvr-capabilities.py;
       steamTemplate = ../../assets/templates/steam.css;
       steamAccentsTemplate = ../../assets/templates/steam-accents.css;
       tutanotaTemplate = ../../assets/templates/tutanota.json;
