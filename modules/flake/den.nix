@@ -48,6 +48,7 @@
     nvidia
     gamedev
     gaming
+    steam-frame
     research-project
     ai-harness
     ai-rea
