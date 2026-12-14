@@ -67,6 +67,7 @@
         if builtins.elem site insecureTlsSites then
           ''
             reverse_proxy ${arguments} {
+              header_up Host {hostport}
               transport http {
                 tls_insecure_skip_verify
               }
