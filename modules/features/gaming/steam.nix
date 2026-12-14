@@ -7,6 +7,14 @@ in
     { pkgs, ... }:
     let
       protonPackages = inputs.custom-proton-nix.packages.${pkgs.stdenv.hostPlatform.system};
+      protonCachyosNightly = protonPackages.proton-cachyos-nightly-v3.override {
+        protonCachyosNightlyVersions = {
+          base = "11.0";
+          release = "20261203";
+          revision = "slr-1-g6c19652a";
+          hashes.x86_64_v3 = "sha512-LS8pI+25CehtzO8iSSPVurpJgWo/D2pfwPXfMWkg/cXmSzUovdy8RE17FkkVfEHrblmA3pjgevJ0kXncyIBMow==";
+        };
+      };
     in
     {
       nixpkgs.overlays = [
@@ -32,7 +40,7 @@ in
         remotePlay.openFirewall = true;
         extraCompatPackages = [
           protonPackages.proton-cachyos-v3
-          protonPackages.proton-cachyos-nightly-v3
+          protonCachyosNightly
           protonPackages.dw-proton
         ];
       };
