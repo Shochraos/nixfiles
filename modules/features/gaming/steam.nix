@@ -32,7 +32,6 @@ in
         remotePlay.openFirewall = true;
         extraCompatPackages = [
           protonPackages.proton-cachyos-v3
-          protonPackages.proton-cachyos-nightly-v3
           protonPackages.dw-proton
         ];
       };
