@@ -28,7 +28,7 @@ nix eval --raw --no-write-lock-file --option allow-import-from-derivation false 
 
 Use `ssh nix-workspace` for authorized builds. Default to no-build checks; run a full host build or rebuild only if requested for the task. The `nh-switch` and `nh-boot` helpers use `github:Shochraos/nixfiles/main`, not the working tree. A PR does not authorize deployment, activation or a service restart.
 
-Even a connection test on `azazel` or `solas` needs prior approval naming the host, purpose and scope. Agent access there is limited to approved read-only diagnostics or scoped MCP operations: never install, activate, deploy or perform destructive operations on either host.
+Access `azazel` or `solas` only when the owner explicitly permits it or directly asks for the work there; this includes connection tests. With that permission, any operation within the named host and scope is allowed, including installs, activation, deployment and destructive operations. Approval of a general task or a PR does not count as permission.
 
 ## Delivering changes
 
