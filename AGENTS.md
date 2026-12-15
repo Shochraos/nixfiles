@@ -9,7 +9,7 @@ This flake defines four NixOS systems: Azazel (desktop), Solas (laptop), Seere a
 - When an aspect needs a Den functor, keep its argument non-destructured and define the functor only once at its attribute path. Bind library helpers at file scope, not as entity arguments in a `provides` chain.
 - Register paths to `assets/`, `configs/` and local recipes in `pkgs/` through `modules/flake/paths.nix`. Consume `config.assets` or `config.packageSources` instead of duplicating relative paths. Edit a generator or its template rather than a generated config. Evaluation must not depend on files created at login or activation.
 - Keep secrets encrypted. Use SOPS declarations, placeholders and runtime paths. Never decrypt, inspect, print or commit secret values; the owner supplies them.
-- Do not add inline comments to source files. Leave existing comments in place.
+- Do not add inline comments to source files unless the owner explicitly asks for them. Leave existing comments in place.
 
 ## Development and verification
 
