@@ -34,7 +34,7 @@ in
       programs.steam = {
         enable = true;
         package = pkgs.steamWithMillennium.override {
-          extraArgs = lib.concatStringsSep " " ([ "-pipewire" ] ++ config.host.steam.launchArgs);
+          extraArgs = lib.escapeShellArgs ([ "-pipewire" ] ++ config.host.steam.launchArgs);
         };
         remotePlay.openFirewall = true;
         extraCompatPackages = [
