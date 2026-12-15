@@ -1,24 +1,23 @@
-{ inputs, ... }:
+{ config, ... }:
+let
+  inherit (config) assets;
+in
 {
   den.aspects.steam-frame.nixos =
     {
       config,
       lib,
       pkgs,
+      utils,
       ...
     }:
     let
-      framePackages = inputs.frame-shell.packages.${pkgs.stdenv.hostPlatform.system};
+      vrcompositorLauncher = "${config.users.users.shochraos.home}/.local/share/Steam/steamapps/common/SteamVR/bin/linux64/vrcompositor-launcher";
     in
     {
-      imports = [ inputs.frame-shell.nixosModules.host ];
+      host.steam.launchArgs = [ "-vrlinkforceenable" ];
 
-      services.frame-shell = {
-        enable = true;
-        inputUsers = [ "shochraos" ];
-        steamPackage = config.programs.steam.package;
-        settings.openvr-compat-path = "${framePackages.xrizer}/lib/xrizer";
-      };
+      environment.sessionVariables.PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES = "1";
 
       boot.extraModprobeConfig = "options cfg80211 ieee80211_regdom=DE";
 
@@ -36,5 +35,25 @@
           value = 95;
         }
       ];
+
+      systemd.services.steamvr-cap-sys-nice = {
+        description = "Give SteamVR's vrcompositor-launcher the cap_sys_nice its setup checks for";
+        wantedBy = [ "multi-user.target" ];
+        serviceConfig.Type = "oneshot";
+        serviceConfig.ExecStart = utils.escapeSystemdExecArgs [
+          "${pkgs.python3}/bin/python3"
+          assets.steamvrCapabilitiesScript
+          "--user"
+          "shochraos"
+          "--libcap"
+          "${lib.getLib pkgs.libcap}/lib/libcap.so.2"
+          vrcompositorLauncher
+        ];
+      };
+      systemd.paths.steamvr-cap-sys-nice = {
+        description = "Restore SteamVR launcher capability after installation or replacement";
+        wantedBy = [ "multi-user.target" ];
+        pathConfig.PathChanged = vrcompositorLauncher;
+      };
     };
 }
