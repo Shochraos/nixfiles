@@ -17,6 +17,19 @@ in
     {
       host.steam.launchArgs = [ "-vrlinkforceenable" ];
 
+      # Enable after the first dongle pairing, which needs the SteamVR status window visible.
+      # Show the hidden window with: hyprctl dispatch 'hl.dsp.workspace.toggle_special("steamvr")'
+      # host.hyprland.windowRules = [
+      #   {
+      #     match = {
+      #       class = "^(vrmonitor)$";
+      #       title = "^(SteamVR Status)$";
+      #     };
+      #     suppress_event = "activate activatefocus";
+      #     workspace = "special:steamvr silent";
+      #   }
+      # ];
+
       environment.sessionVariables.PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES = "1";
 
       boot.extraModprobeConfig = "options cfg80211 ieee80211_regdom=DE";
