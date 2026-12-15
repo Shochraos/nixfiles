@@ -6,7 +6,7 @@ readonly look_step=50
 readonly look_pause=0.008
 readonly max_hold_ms=10000
 readonly hold_poll_ms=200
-readonly int_pattern='^-?(0|[1-9][0-9]{0,8})$'
+readonly int_pattern='^(0|-?[1-9][0-9]{0,8})$'
 readonly address_pattern='^0x[0-9a-f]+$'
 readonly key_pattern='^([A-Za-z]+\+)*[A-Za-z0-9]+$'
 
@@ -289,11 +289,11 @@ cmd_release_all() {
   shopt -s nullglob
   for record in "$state_dir"/hold-*; do
     pid=${record##*/hold-}
-    if [[ $pid =~ ^[1-9][0-9]*$ ]] && [[ $(tr '\0' ' ' <"/proc/$pid/cmdline" 2>/dev/null) == *game-input* ]]; then
-      kill -TERM "$pid" 2>/dev/null || true
-    fi
-    if read -r key <"$record" 2>/dev/null && [[ $key =~ $key_pattern ]]; then
+    if read -r key 2>/dev/null <"$record" && [[ $key =~ $key_pattern ]]; then
       lines+=("keyup $key")
+    fi
+    if [[ $pid =~ ^[1-9][0-9]*$ ]] && [[ $(tr '\0' ' ' 2>/dev/null <"/proc/$pid/cmdline") == *game-input* ]]; then
+      kill -TERM "$pid" 2>/dev/null || true
     fi
     rm -f -- "$record"
   done
