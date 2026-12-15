@@ -60,6 +60,8 @@ in
     packageSources = {
       blenderLabMcp = ../../pkgs/blender-lab-mcp/package.nix;
       bscpylgtv = ../../pkgs/bscpylgtv/package.nix;
+      compatiblePatchelf = ../../pkgs/compatible-patchelf;
+      cuaDriver = ../../pkgs/cua-driver/package.nix;
       ironyModManager = ../../pkgs/irony-mod-manager/package.nix;
       mp3tag = ../../pkgs/mp3tag/package.nix;
       rea = ../../pkgs/rea/package.nix;

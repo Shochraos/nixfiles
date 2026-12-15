@@ -53,6 +53,7 @@
     ai-harness
     ai-rea
     ai-local
+    computer-use
     irc
     media
     mounts
