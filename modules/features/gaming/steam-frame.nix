@@ -12,18 +12,7 @@ in
       ...
     }:
     let
-      steamvrBin = "${config.users.users.shochraos.home}/.local/share/Steam/steamapps/common/SteamVR/bin";
-      vrcompositorLauncher = "${steamvrBin}/linux64/vrcompositor-launcher";
-
-      linkHandler =
-        scheme: program:
-        pkgs.makeDesktopItem {
-          name = "steamvr-${scheme}-handler";
-          desktopName = "SteamVR ${scheme} link handler";
-          exec = "${lib.getExe config.programs.steam.package.run} ${program} %U";
-          noDisplay = true;
-          mimeTypes = [ "x-scheme-handler/${scheme}" ];
-        };
+      vrcompositorLauncher = "${config.users.users.shochraos.home}/.local/share/Steam/steamapps/common/SteamVR/bin/linux64/vrcompositor-launcher";
     in
     {
       host.steam.launchArgs = [ "-vrlinkforceenable" ];
@@ -44,17 +33,13 @@ in
       environment.sessionVariables.PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES = "1";
 
       xdg.mime.defaultApplications = {
-        "x-scheme-handler/steamvr" = "steamvr-steamvr-handler.desktop";
-        "x-scheme-handler/vrmonitor" = "steamvr-vrmonitor-handler.desktop";
+        "x-scheme-handler/steamvr" = "valve-steamvr.desktop";
+        "x-scheme-handler/vrmonitor" = "valve-vrmonitor.desktop";
       };
 
       boot.extraModprobeConfig = "options cfg80211 ieee80211_regdom=DE";
 
-      environment.systemPackages = [
-        pkgs.iw
-        (linkHandler "steamvr" "${steamvrBin}/linux64/vrurlhandler")
-        (linkHandler "vrmonitor" "${steamvrBin}/vrmonitor.sh")
-      ];
+      environment.systemPackages = [ pkgs.iw ];
 
       services.udev.extraRules = ''
         ACTION=="add", SUBSYSTEM=="net", ATTRS{idVendor}=="28de", ATTRS{idProduct}=="2432", RUN+="${lib.getExe' pkgs.iw "iw"} dev $name set power_save off"
