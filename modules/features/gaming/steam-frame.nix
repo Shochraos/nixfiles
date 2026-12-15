@@ -32,11 +32,6 @@ in
 
       environment.sessionVariables.PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES = "1";
 
-      xdg.mime.defaultApplications = {
-        "x-scheme-handler/steamvr" = "valve-steamvr.desktop";
-        "x-scheme-handler/vrmonitor" = "valve-vrmonitor.desktop";
-      };
-
       boot.extraModprobeConfig = "options cfg80211 ieee80211_regdom=DE";
 
       environment.systemPackages = [ pkgs.iw ];
