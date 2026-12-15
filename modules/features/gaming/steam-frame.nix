@@ -20,7 +20,7 @@ in
         pkgs.makeDesktopItem {
           name = "steamvr-${scheme}-handler";
           desktopName = "SteamVR ${scheme} link handler";
-          exec = "${program} %U";
+          exec = "${lib.getExe config.programs.steam.package.run} ${program} %U";
           noDisplay = true;
           mimeTypes = [ "x-scheme-handler/${scheme}" ];
         };
