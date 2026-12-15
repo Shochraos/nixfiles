@@ -325,6 +325,12 @@ in
           description = "Additional selected applications that autostart at login on this host. Each name is resolved to its desktop entry by the aspect that owns the application. Zen and Zed autostart independently when their aspects are enabled.";
         };
 
+        steam.launchArgs = mkOption {
+          type = types.listOf types.str;
+          default = [ ];
+          description = "Steam client command-line arguments contributed by feature aspects, appended after the gaming aspect's own arguments.";
+        };
+
         matugen = {
           templates = mkOption {
             type = types.attrsOf (

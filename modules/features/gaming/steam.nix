@@ -4,7 +4,12 @@ let
 in
 {
   den.aspects.gaming.nixos =
-    { pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       protonPackages = inputs.custom-proton-nix.packages.${pkgs.stdenv.hostPlatform.system};
     in
@@ -28,7 +33,9 @@ in
 
       programs.steam = {
         enable = true;
-        package = pkgs.steamWithMillennium.override { extraArgs = "-pipewire"; };
+        package = pkgs.steamWithMillennium.override {
+          extraArgs = lib.escapeShellArgs ([ "-pipewire" ] ++ config.host.steam.launchArgs);
+        };
         remotePlay.openFirewall = true;
         extraCompatPackages = [
           protonPackages.proton-cachyos-v3

@@ -119,11 +119,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    frame-shell = {
-      url = "github:konsti219/frame-shell/v0.2.1";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
   };
   outputs =
     inputs@{ flake-parts, import-tree, ... }:
