@@ -54,6 +54,7 @@
     ai-rea
     ai-local
     computer-use
+    computer-use-plugin
     irc
     media
     mounts

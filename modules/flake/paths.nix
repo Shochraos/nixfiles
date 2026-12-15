@@ -62,6 +62,7 @@ in
       bscpylgtv = ../../pkgs/bscpylgtv/package.nix;
       compatiblePatchelf = ../../pkgs/compatible-patchelf;
       cuaDriver = ../../pkgs/cua-driver/package.nix;
+      cuaHyprlandPlugin = ../../pkgs/cua-hyprland-plugin/package.nix;
       ironyModManager = ../../pkgs/irony-mod-manager/package.nix;
       mp3tag = ../../pkgs/mp3tag/package.nix;
       rea = ../../pkgs/rea/package.nix;
