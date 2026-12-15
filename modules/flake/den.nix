@@ -55,6 +55,7 @@
     ai-local
     computer-use
     computer-use-plugin
+    game-input
     irc
     media
     mounts
