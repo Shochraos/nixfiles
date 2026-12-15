@@ -18,7 +18,7 @@ let
     };
 in
 {
-  den.aspects.game-input.nixos =
+  den.aspects.ai-game-input.nixos =
     { pkgs, ... }:
     let
       gameInput = gameInputFor pkgs;
@@ -39,7 +39,7 @@ in
       ];
     };
 
-  den.aspects.game-input.provides.to-users.homeManager =
+  den.aspects.ai-game-input.provides.to-users.homeManager =
     {
       config,
       osConfig,
