@@ -244,11 +244,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1793709409,
-        "narHash": "sha256-2WPXqNfCfulxxwVzBb5cbTK/3lXmLi3vVoDQXYMbd4c=",
+        "lastModified": 1797506404,
+        "narHash": "sha256-VtBZsjGKvnvxcI2Et/wVUCoMEAaZTWTNkNJs5KXHtGo=",
         "owner": "Shochraos",
         "repo": "dux-mirror",
-        "rev": "17a4862fab3f10a2a23742c84a917d4597175582",
+        "rev": "4a09f7a96df260c45176f78e683c97df6cc7247c",
         "type": "github"
       },
       "original": {
