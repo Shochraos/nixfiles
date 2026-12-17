@@ -1,4 +1,12 @@
-{ config, inputs, ... }:
+{
+  config,
+  inputs,
+  lib,
+  ...
+}:
+let
+  compatiblePatchelf = import config.packageSources.compatiblePatchelf { inherit lib; };
+in
 {
   den.aspects.ai-harness.provides.to-users.homeManager =
     hm@{
@@ -9,20 +17,6 @@
     }:
     let
       hermes = inputs.hermes-agent.packages.${pkgs.stdenv.hostPlatform.system};
-
-      compatiblePatchelf =
-        dependency:
-        if (dependency.pname or "") == "patchelf" && (dependency.version or "") == "0.15.2" then
-          dependency.overrideAttrs (previous: {
-            patches = lib.filter (
-              patch:
-              !(
-                builtins.isAttrs patch && (patch.name or "") == "patchelf-fix-executable-header-load-overlap.patch"
-              )
-            ) (previous.patches or [ ]);
-          })
-        else
-          dependency;
 
       hermesPackage = hermes.default.override (previous: {
         pmPackages = lib.mapAttrs (

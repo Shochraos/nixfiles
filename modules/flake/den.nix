@@ -53,6 +53,8 @@
     ai-harness
     ai-rea
     ai-local
+    ai-computer-use
+    ai-game-input
     irc
     media
     mounts
@@ -73,6 +75,7 @@
     fingerprint
     mic-mute
     ai-harness
+    ai-computer-use
     gamedev
     mounts
     docker

@@ -25,6 +25,7 @@ in
       atticUploadScript = ../../assets/scripts/attic-upload.sh;
       btopConf = ../../configs/btop/btop.conf;
       discordTemplate = ../../assets/templates/discord.css;
+      gameInputScript = ../../assets/scripts/game-input.sh;
       halloyTemplate = ../../assets/templates/halloy.toml;
       hermesDesktopContextMeterPatch = ../../assets/patches/hermes-desktop-context-meter.patch;
       hermesDesktopPhotoOrbBackgroundPatch = ../../assets/patches/hermes-desktop-photo-orb-background.patch;
@@ -60,6 +61,9 @@ in
     packageSources = {
       blenderLabMcp = ../../pkgs/blender-lab-mcp/package.nix;
       bscpylgtv = ../../pkgs/bscpylgtv/package.nix;
+      compatiblePatchelf = ../../pkgs/compatible-patchelf;
+      cuaDriver = ../../pkgs/cua-driver/package.nix;
+      cuaHyprlandPlugin = ../../pkgs/cua-hyprland-plugin/package.nix;
       ironyModManager = ../../pkgs/irony-mod-manager/package.nix;
       mp3tag = ../../pkgs/mp3tag/package.nix;
       rea = ../../pkgs/rea/package.nix;
