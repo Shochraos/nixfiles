@@ -42,8 +42,7 @@ in
       matugenFlylineTemplate = ../../assets/matugen/flyline.sh;
       matugenBtopTemplate = ../../assets/matugen/btop.theme;
       matugenStarshipTemplate = ../../assets/matugen/starship.toml;
-      papirusPaletteTemplate = ../../assets/papirus-matugen/palette.txt.tpl;
-      papirusRecolorScript = ../../assets/scripts/papirus-recolor.sh;
+      qtengineConfigScript = ../../assets/scripts/qtengine-config.sh;
       jellyfinMpvShimConfig = ../../configs/jellyfin-mpv-shim/conf.json;
       micMuteScript = ../../assets/scripts/mic-mute.sh;
       mp3tagIcon = ../../assets/icons/mp3tag.png;
@@ -63,6 +62,7 @@ in
       compatiblePatchelf = ../../pkgs/compatible-patchelf;
       cuaDriver = ../../pkgs/cua-driver/package.nix;
       cuaHyprlandPlugin = ../../pkgs/cua-hyprland-plugin/package.nix;
+      duxIcons = ../../pkgs/dux-icons/package.nix;
       ironyModManager = ../../pkgs/irony-mod-manager/package.nix;
       mp3tag = ../../pkgs/mp3tag/package.nix;
       rea = ../../pkgs/rea/package.nix;

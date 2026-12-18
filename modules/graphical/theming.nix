@@ -10,6 +10,7 @@ in
         imports = [ inputs.stylix.nixosModules.stylix ];
 
         environment.systemPackages = with pkgs; [
+          adwaita-icon-theme
           bibata-cursors
           papirus-icon-theme
         ];
@@ -83,13 +84,6 @@ in
               name = "Noto Color Emoji";
             };
           };
-
-          icons = {
-            enable = true;
-            package = pkgs.papirus-icon-theme;
-            dark = "Papirus-Matugen-Dark";
-            light = "Papirus-Matugen-Dark";
-          };
         };
 
         programs.dconf.enable = true;
@@ -98,6 +92,7 @@ in
     provides.to-users.homeManager =
       {
         config,
+        lib,
         osConfig,
         pkgs,
         ...
@@ -150,22 +145,34 @@ in
             (builtins.readFile assets.hermesDesktopTemplate)
         );
 
-        papirusRecolor = pkgs.writeShellApplication {
-          name = "papirus-recolor";
+        qtengineConfig = pkgs.writeShellApplication {
+          name = "qtengine-config";
           runtimeInputs = with pkgs; [
             coreutils
-            findutils
-            gnugrep
-            gnused
-            util-linux
+            jq
           ];
-          runtimeEnv = {
-            PAPIRUS_ROOT = "${pkgs.papirus-icon-theme}/share/icons";
-            GTK_CACHE = "${pkgs.gtk3}/bin/gtk-update-icon-cache";
-            PAPIRUS_CACHE = "${config.xdg.cacheHome}/papirus-matugen";
-            PAPIRUS_OUTPUT = "${config.xdg.dataHome}/icons";
+          text = builtins.readFile assets.qtengineConfigScript;
+        };
+
+        qtengineDeclared = (pkgs.formats.json { }).generate "qtengine-config.json" {
+          theme = {
+            colorScheme = "${config.xdg.dataHome}/color-schemes/DankMatugen.colors";
+            style = "klassy";
+            quickStyle = "org.kde.desktop";
+            font = {
+              family = config.stylix.fonts.sansSerif.name;
+              size = config.stylix.fonts.sizes.applications;
+            };
+            fontFixed = {
+              family = config.stylix.fonts.monospace.name;
+              size = config.stylix.fonts.sizes.applications;
+            };
           };
-          text = builtins.readFile assets.papirusRecolorScript;
+          misc = {
+            singleClickActivate = false;
+            menusHaveIcons = true;
+            shortcutsForContextMenus = true;
+          };
         };
       in
       {
@@ -199,7 +206,6 @@ in
         dconf.settings."org/gnome/desktop/interface" = {
           gtk-theme = "adw-gtk3-dark";
           color-scheme = "prefer-dark";
-          icon-theme = config.stylix.icons.dark;
           font-name = "${config.stylix.fonts.sansSerif.name} ${toString config.stylix.fonts.sizes.applications}";
           monospace-font-name = "${config.stylix.fonts.monospace.name} ${toString config.stylix.fonts.sizes.applications}";
           font-antialiasing = "grayscale";
@@ -225,30 +231,9 @@ in
 
         xdg.configFile."klassy/klassyrc".source = assets.klassyRc;
 
-        xdg.configFile."qtengine/config.json" = {
-          force = true;
-          text = builtins.toJSON {
-            theme = {
-              colorScheme = "${config.xdg.dataHome}/color-schemes/DankMatugen.colors";
-              iconTheme = config.stylix.icons.dark;
-              style = "klassy";
-              quickStyle = "org.kde.desktop";
-              font = {
-                family = config.stylix.fonts.sansSerif.name;
-                size = config.stylix.fonts.sizes.applications;
-              };
-              fontFixed = {
-                family = config.stylix.fonts.monospace.name;
-                size = config.stylix.fonts.sizes.applications;
-              };
-            };
-            misc = {
-              singleClickActivate = false;
-              menusHaveIcons = true;
-              shortcutsForContextMenus = true;
-            };
-          };
-        };
+        home.activation.qtengineConfig = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+          run ${lib.getExe qtengineConfig} ${qtengineDeclared} ${lib.escapeShellArg "${config.xdg.configHome}/qtengine/config.json"}
+        '';
 
         home.file.${config.programs.starship.configPath}.enable = false;
 
@@ -296,12 +281,6 @@ in
                   post_hook = "${pkgs.coreutils}/bin/mv -f -- \"$HOME/.hermes/desktop-plugins/matugen/plugin.js.tmp\" \"$HOME/.hermes/desktop-plugins/matugen/plugin.js\"";
                 };
 
-                papirus-folders = {
-                  input_path = assets.papirusPaletteTemplate;
-                  output_path = "${config.xdg.cacheHome}/papirus-matugen/palette.txt.tmp";
-                  post_hook = "${papirusRecolor}/bin/papirus-recolor --publish";
-                };
-
                 btop = {
                   input_path = assets.matugenBtopTemplate;
                   output_path = "~/.config/btop/themes/matugen.theme";
@@ -322,31 +301,6 @@ in
               // osConfig.host.matugen.templates
             );
           };
-
-        systemd.user.paths.papirus-matugen = {
-          Unit = {
-            Description = "Rebuild Papirus icons whenever matugen publishes a palette";
-            PartOf = [ "graphical-session.target" ];
-          };
-          Path.PathExists = "${config.xdg.cacheHome}/papirus-matugen/pending";
-          Install.WantedBy = [ "graphical-session.target" ];
-        };
-
-        systemd.user.services.papirus-matugen = {
-          Unit = {
-            Description = "Reconcile Papirus-Matugen-Dark icons with the current generation";
-            After = [ "graphical-session.target" ];
-            PartOf = [ "graphical-session.target" ];
-          };
-          Install.WantedBy = [ "graphical-session.target" ];
-          Service = {
-            Type = "oneshot";
-            Restart = "on-failure";
-            RestartSec = "30s";
-            ExecStart = "${papirusRecolor}/bin/papirus-recolor";
-            TimeoutStartSec = "15min";
-          };
-        };
       };
   };
 }

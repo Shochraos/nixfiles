@@ -1,9 +1,12 @@
 {
+  config,
   inputs,
   lib,
   ...
 }:
 let
+  inherit (config) packageSources;
+
   barScreens =
     outputs:
     let
@@ -107,7 +110,10 @@ in
           inputs.danksearch.homeModules.dsearch
         ];
 
-        home.packages = [ pkgs.jq ];
+        home.packages = [
+          pkgs.jq
+          (pkgs.callPackage packageSources.duxIcons { })
+        ];
 
         services.udiskie.settings.program_options.file_manager =
           lib.getExe osConfig.programs.dux-files.package;
@@ -286,7 +292,7 @@ in
             cornerRadius = 14;
             hyprlandLayoutGapsOverride = -2;
 
-            iconThemeDark = osConfig.stylix.icons.dark;
+            iconThemeDark = "dux-icons";
 
             controlCenterColumns = 8;
             controlCenterWidgets = [
