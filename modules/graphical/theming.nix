@@ -265,11 +265,6 @@ in
                   output_path = "~/.config/spotifast/themes/matugen.json";
                 };
 
-                vesktop = {
-                  input_path = assets.discordTemplate;
-                  output_path = "~/.config/Equicord/themes/matugen.css";
-                };
-
                 starship = {
                   input_path = pkgs.writeText "starship-matugen.toml" ''
                     scan_timeout = ${toString config.programs.starship.settings.scan_timeout}

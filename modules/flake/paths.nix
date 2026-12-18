@@ -24,7 +24,6 @@ in
       atticEnqueueScript = ../../assets/scripts/attic-enqueue.sh;
       atticUploadScript = ../../assets/scripts/attic-upload.sh;
       btopConf = ../../configs/btop/btop.conf;
-      discordTemplate = ../../assets/templates/discord.css;
       gameInputScript = ../../assets/scripts/game-input.sh;
       halloyTemplate = ../../assets/templates/halloy.toml;
       hermesDesktopContextMeterPatch = ../../assets/patches/hermes-desktop-context-meter.patch;
