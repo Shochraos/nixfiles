@@ -21,13 +21,19 @@
             clientMod = "equicord";
             openASAR.enable = false;
           };
+          quickCss = ''
+            body, div, span, a, h1, h2, h3, h4, h5, h6, p, label, input, button {
+              font-family: "${osConfig.stylix.fonts.sansSerif.name}", sans-serif !important;
+            }
+
+            code, pre, pre *, code *, [class*="code"] {
+              font-family: "${osConfig.stylix.fonts.monospace.name}", monospace !important;
+            }
+          '';
           config = {
             useQuickCss = true;
             frameless = true;
-            enabledThemes = [
-              "stylix.theme.css"
-              "matugen.css"
-            ];
+            enabledThemes = [ "dank-discord.css" ];
             plugins = {
               alwaysTrust.enable = true;
               betterBackreading.enable = true;

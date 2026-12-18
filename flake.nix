@@ -60,7 +60,22 @@
 
     ### DMS and Desktop ###
     dms = {
-      url = "github:AvengeMedia/DankMaterialShell/stable";
+      url = "github:duxlabs-dev/dux-shell/stable-2.2";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    dux-files = {
+      url = "github:duxlabs-dev/dux-files/stable-2.2";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    dux-calendar = {
+      url = "github:duxlabs-dev/dux-calendar/stable-2.2";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    dux-greeter = {
+      url = "github:duxlabs-dev/dux-greeter/stable-2.2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

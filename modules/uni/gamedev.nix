@@ -13,11 +13,13 @@ let
     "cuda_cudart"
     "cuda_nvcc"
     "cuda_nvrtc"
+    "dlss-source"
     "libcublas"
     "libcusolver"
     "libcusparse"
     "libnvjitlink"
     "libnvvm"
+    "optix-dev-source"
   ];
 in
 {

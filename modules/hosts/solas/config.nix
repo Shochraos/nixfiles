@@ -329,14 +329,26 @@
 
             rightWidgets = [
               {
-                id = "cpuUsage";
+                id = "sysmon";
                 enabled = true;
-                minimumWidth = true;
+                popout = "processes";
+                metrics = [
+                  {
+                    device = "cpu";
+                    vals = [ "usage" ];
+                  }
+                ];
               }
               {
-                id = "cpuTemp";
+                id = "sysmon";
                 enabled = true;
-                minimumWidth = true;
+                popout = "processes";
+                metrics = [
+                  {
+                    device = "cpu";
+                    vals = [ "temp" ];
+                  }
+                ];
               }
               {
                 id = "battery";

@@ -1,9 +1,12 @@
 {
+  config,
   inputs,
   lib,
   ...
 }:
 let
+  inherit (config) packageSources;
+
   barScreens =
     outputs:
     let
@@ -16,8 +19,19 @@ in
     nixos =
       { config, ... }:
       {
+        imports = [
+          inputs.dux-files.nixosModules.default
+          inputs.dux-calendar.nixosModules.default
+          inputs.dux-greeter.nixosModules.default
+        ];
+
+        nix.settings = {
+          substituters = [ "https://nix-cache.duxlabs.dev" ];
+          trusted-public-keys = [ "dux-1:lrBykuzHKu9F6WsCbK83C9/uOrfqUY1kflRZtrUcMF0=" ];
+        };
+
         services.displayManager.defaultSession = "hyprland-uwsm";
-        services.displayManager.dux-greeter = {
+        programs.dms-greeter = {
           enable = true;
           configHome = config.users.users.shochraos.home;
 
@@ -39,7 +53,9 @@ in
           };
         };
 
-        programs.dux-calendar.enable = true;
+        environment.systemPackages = [ config.programs.dms-greeter.package ];
+
+        programs.dank-calendar.enable = true;
         programs.dux-files.enable = true;
 
         xdg.mime.defaultApplications."inode/directory" = "dev.duxlabs.files.desktop";
@@ -96,7 +112,10 @@ in
           inputs.danksearch.homeModules.dsearch
         ];
 
-        home.packages = [ pkgs.jq ];
+        home.packages = [
+          pkgs.jq
+          (pkgs.callPackage packageSources.duxIcons { })
+        ];
 
         services.udiskie.settings.program_options.file_manager =
           lib.getExe osConfig.programs.dux-files.package;
@@ -189,7 +208,6 @@ in
 
         programs.dank-material-shell = {
           enable = true;
-          package = pkgs.dux-shell;
           systemd = {
             enable = true;
             restartIfChanged = true;
@@ -246,6 +264,7 @@ in
             lockBeforeSuspend = true;
             loginctlLockIntegration = true;
             lockScreenPowerOffMonitorsOnLock = false;
+            lockScreenBlurInactiveBackground = true;
 
             currentThemeName = "dynamic";
             currentThemeCategory = "dynamic";
@@ -262,14 +281,8 @@ in
             blurBorderEnabled = false;
             blurBorderOpacity = 0;
 
-            animationSpeed = 1;
-            syncComponentAnimationSpeeds = false;
-            animationVariant = 1;
             motionEffect = 2;
-            popoutAnimationSpeed = 2;
-            modalAnimationSpeed = 2;
             springBounce = 2;
-            notificationAnimationSpeed = 2;
 
             modalDarkenBackground = true;
 
@@ -281,10 +294,9 @@ in
             cornerRadius = 14;
             hyprlandLayoutGapsOverride = -2;
 
-            iconThemeDark = osConfig.stylix.icons.dark;
+            iconThemeDark = "dux-icons";
 
-            controlCenterShowMicPercent = false;
-
+            controlCenterColumns = 8;
             controlCenterWidgets = [
               {
                 id = "user";
@@ -316,32 +328,38 @@ in
               {
                 id = "volumeSlider";
                 enabled = true;
-                width = 50;
+                w = 4;
+                h = 1;
               }
               {
                 id = "brightnessSlider";
                 enabled = true;
-                width = 50;
+                w = 4;
+                h = 1;
               }
               {
                 id = "wifi";
                 enabled = true;
-                width = 50;
+                w = 4;
+                h = 1;
               }
               {
                 id = "bluetooth";
                 enabled = true;
-                width = 50;
+                w = 4;
+                h = 1;
               }
               {
                 id = "audioOutput";
                 enabled = true;
-                width = 50;
+                w = 4;
+                h = 1;
               }
               {
                 id = "audioInput";
                 enabled = true;
-                width = 50;
+                w = 4;
+                h = 1;
               }
               {
                 id =
@@ -350,12 +368,14 @@ in
                   else
                     "builtin_display_profiles";
                 enabled = true;
-                width = 50;
+                w = 4;
+                h = 1;
               }
               {
                 id = "builtin_vpn";
                 enabled = true;
-                width = 50;
+                w = 4;
+                h = 1;
               }
             ];
 
@@ -376,17 +396,56 @@ in
               }
               {
                 id = "sysmon";
+                instanceId = "sysmon-2";
                 w = 2;
                 h = 1;
                 col = 2;
                 row = 0;
+                config = {
+                  layout = "bars";
+                  style = "icon";
+                  metrics = [
+                    {
+                      device = "cpu";
+                      vals = [
+                        "usage"
+                        "temp"
+                      ];
+                      graph = false;
+                      on = true;
+                    }
+                    {
+                      device = "memory";
+                      vals = [ "used" ];
+                      graph = false;
+                      on = true;
+                    }
+                  ];
+                };
               }
               {
-                id = "network";
+                id = "sysmon";
+                instanceId = "network-3";
                 w = 2;
                 h = 1;
                 col = 4;
                 row = 0;
+                config = {
+                  layout = "tiles";
+                  style = "icon";
+                  graphInterval = 300;
+                  metrics = [
+                    {
+                      device = "net";
+                      vals = [
+                        "down"
+                        "up"
+                      ];
+                      graph = true;
+                      on = true;
+                    }
+                  ];
+                };
               }
             ];
 
