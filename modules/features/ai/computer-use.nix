@@ -5,7 +5,7 @@
   ...
 }:
 let
-  inherit (config) packageSources;
+  inherit (config) assets packageSources;
   compatiblePatchelf = import packageSources.compatiblePatchelf { inherit lib; };
 
   supportedHyprlandVersion = "0.57.2";
@@ -62,6 +62,10 @@ in
           xdg.dataFile.${pluginFile}.source = "${plugin}/lib/lib${plugin.pname}.so";
 
           wayland.windowManager.hyprland.plugins = [ "${config.xdg.dataHome}/${pluginFile}" ];
+
+          programs.zed-editor.package = pkgs.zed-editor.overrideAttrs (old: {
+            patches = (old.patches or [ ]) ++ [ assets.zedWaylandFirstSeatPatch ];
+          });
         })
       ]
     );

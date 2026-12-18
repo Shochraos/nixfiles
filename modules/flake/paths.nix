@@ -54,6 +54,7 @@ in
       steamAccentsTemplate = ../../assets/templates/steam-accents.css;
       tutanotaTemplate = ../../assets/templates/tutanota.json;
       tutanotaMatugenScript = ../../assets/scripts/tutanota-matugen.sh;
+      zedWaylandFirstSeatPatch = ../../assets/patches/zed-wayland-first-seat.patch;
     };
 
     packageSources = {
