@@ -149,6 +149,7 @@ in
           name = "qtengine-config";
           runtimeInputs = with pkgs; [
             coreutils
+            diffutils
             jq
           ];
           text = builtins.readFile assets.qtengineConfigScript;
