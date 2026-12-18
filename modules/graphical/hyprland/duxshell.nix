@@ -53,6 +53,8 @@ in
           };
         };
 
+        environment.systemPackages = [ config.programs.dms-greeter.package ];
+
         programs.dank-calendar.enable = true;
         programs.dux-files.enable = true;
 
