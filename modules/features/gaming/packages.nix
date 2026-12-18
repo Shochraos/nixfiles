@@ -39,6 +39,7 @@ in
       {
         home.packages = with pkgs; [
           amethyst-mod-manager
+          bs-manager
           samrewritten
           irony-mod-manager
           lsfg-vk
