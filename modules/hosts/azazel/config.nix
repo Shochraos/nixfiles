@@ -221,12 +221,13 @@
       host.dms = {
         barConfigs = [
           {
-            leftWidgets = [
-              {
-                id = "spacer";
-                enabled = true;
-                size = 5;
-              }
+            transparency = 1;
+            barInsetPadding = 15;
+
+            island = true;
+            islandNotch = true;
+            islandSatelliteBackground = true;
+            islandHomeLayout = [
               {
                 id = "launcherButton";
                 enabled = true;
@@ -234,37 +235,13 @@
                 launcherLogoColorOverride = "primary";
               }
               {
+                id = "media";
+                enabled = true;
+              }
+              {
                 id = "clock";
                 enabled = true;
               }
-              {
-                id = "spacer";
-                enabled = true;
-                size = 15;
-              }
-              {
-                id = "workspaceSwitcher";
-                enabled = true;
-              }
-              {
-                id = "spacer";
-                enabled = true;
-                size = 15;
-              }
-              {
-                id = "gamechatMix";
-                enabled = true;
-              }
-            ];
-
-            centerWidgets = [
-              {
-                id = "focusedWindow";
-                enabled = true;
-              }
-            ];
-
-            rightWidgets = [
               {
                 id = "notificationButton";
                 enabled = true;
@@ -273,6 +250,25 @@
                 id = "clipboard";
                 enabled = true;
               }
+            ];
+
+            leftWidgets = [
+              {
+                id = "workspaceSwitcher";
+                enabled = true;
+              }
+              {
+                id = "spacer";
+                enabled = true;
+                size = 5;
+              }
+              {
+                id = "gamechatMix";
+                enabled = true;
+              }
+            ];
+
+            rightWidgets = [
               {
                 id = "dankKDEConnect";
                 enabled = true;
@@ -280,7 +276,7 @@
               {
                 id = "spacer";
                 enabled = true;
-                size = 15;
+                size = 5;
               }
               {
                 id = "systemTray";
@@ -290,12 +286,31 @@
                 id = "controlCenterButton";
                 enabled = true;
               }
-              {
-                id = "spacer";
-                enabled = true;
-                size = 5;
-              }
             ];
+          }
+        ];
+
+        dashCards = [
+          {
+            id = "sysmon";
+            instanceId = "gpu";
+            w = 3;
+            h = 1;
+            col = 0;
+            row = 2;
+            config = {
+              style = "ring";
+              metrics = [
+                {
+                  device = "gpu:0000:01:00.0";
+                  vals = [
+                    "usage"
+                    "temp"
+                    "power"
+                  ];
+                }
+              ];
+            };
           }
         ];
       };

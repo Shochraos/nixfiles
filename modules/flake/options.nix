@@ -304,6 +304,11 @@ in
             default = [ ];
             description = "DMS bar layout for this host. Each entry is merged over the shared bar defaults in duxshell.nix, so hosts usually only set the widget lists.";
           };
+          dashCards = mkOption {
+            type = attrsetList;
+            default = [ ];
+            description = "Dash overview cards for this host, appended to the shared cards in duxshell.nix. Holds cards tied to this host's hardware, such as a GPU monitor keyed by its PCI address.";
+          };
           plugins = mkOption {
             type = attrsetTable;
             default = { };
