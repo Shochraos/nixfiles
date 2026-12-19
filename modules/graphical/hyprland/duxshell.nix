@@ -272,6 +272,7 @@ in
             matugenSourceMode = "colorful";
             widgetBackgroundColor = "s";
             widgetColorMode = "default";
+            widgetIconColor = "primary";
 
             popupTransparency = 1;
 
