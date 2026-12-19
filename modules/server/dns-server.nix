@@ -119,6 +119,7 @@
                     "autobrr"
                     "cloud"
                     "glasstop"
+                    "fylgja"
                     "hermes"
                     "home"
                     "immich"
