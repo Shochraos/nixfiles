@@ -64,6 +64,7 @@
         settings = {
           misc = {
             exit_window_retains_fullscreen = true;
+            vrr = 2;
           };
         };
         windowRules = [

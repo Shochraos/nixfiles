@@ -293,6 +293,8 @@ in
 
             hyprlandLayoutGapsOverride = -2;
 
+            radiusMode = "fixed";
+            fixedRadius = 14;
             screenCornersEnabled = true;
             screenCornerRadius = 14;
 
