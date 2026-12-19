@@ -1,14 +1,8 @@
-{ config, ... }:
-let
-  inherit (config) assets;
-in
-{
+_: {
   den.aspects.shell = _: {
     provides.to-users.homeManager =
       { config, pkgs, ... }:
       let
-        btopConfig = fromTOML (builtins.readFile assets.btopConf);
-
         inherit (pkgs) flyline;
       in
       {
@@ -75,10 +69,7 @@ in
           '';
         };
 
-        programs.btop = {
-          enable = true;
-          settings = btopConfig;
-        };
+        programs.btop.enable = true;
 
         programs.starship = {
           enable = true;

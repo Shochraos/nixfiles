@@ -23,7 +23,6 @@ in
       amethystTemplate = ../../assets/templates/amethyst.json;
       atticEnqueueScript = ../../assets/scripts/attic-enqueue.sh;
       atticUploadScript = ../../assets/scripts/attic-upload.sh;
-      btopConf = ../../configs/btop/btop.conf;
       gameInputScript = ../../assets/scripts/game-input.sh;
       halloyTemplate = ../../assets/templates/halloy.toml;
       hermesDesktopContextMeterPatch = ../../assets/patches/hermes-desktop-context-meter.patch;
@@ -40,7 +39,6 @@ in
       klassyRc = ../../configs/klassy/klassyrc;
       kittyConf = ../../assets/kitty/kitty.conf;
       matugenFlylineTemplate = ../../assets/matugen/flyline.sh;
-      matugenBtopTemplate = ../../assets/matugen/btop.theme;
       matugenStarshipTemplate = ../../assets/matugen/starship.toml;
       qtengineConfigScript = ../../assets/scripts/qtengine-config.sh;
       jellyfinMpvShimConfig = ../../configs/jellyfin-mpv-shim/conf.json;

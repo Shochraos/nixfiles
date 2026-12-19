@@ -282,12 +282,6 @@ in
                   post_hook = "${pkgs.coreutils}/bin/mv -f -- \"$HOME/.hermes/desktop-plugins/matugen/plugin.js.tmp\" \"$HOME/.hermes/desktop-plugins/matugen/plugin.js\"";
                 };
 
-                btop = {
-                  input_path = assets.matugenBtopTemplate;
-                  output_path = "~/.config/btop/themes/matugen.theme";
-                  post_hook = "${pkgs.procps}/bin/pkill -USR2 -u \"$USER\" -x btop || true";
-                };
-
                 flyline = {
                   input_path = assets.matugenFlylineTemplate;
                   output_path = "~/.cache/flyline/matugen.sh";
