@@ -300,6 +300,8 @@ in
             screenCornerRadius = 14;
 
             iconThemeDark = "dux-icons";
+            iconAppStyle = "themed";
+            iconFileStyle = "standard";
 
             controlCenterColumns = 8;
             controlCenterWidgets = [
