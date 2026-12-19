@@ -238,6 +238,7 @@ in
 
           settings = {
             soundsEnabled = true;
+            soundNewNotification = false;
             muteSoundsWhenMediaPlaying = false;
             audioVisualizerEnabled = false;
 
