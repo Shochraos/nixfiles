@@ -163,8 +163,6 @@
       host.outputs."HDMI-A-1" = {
         primary = true;
         hdr = true;
-        wideColor = true;
-        vrrFullscreenOnly = true;
         bitdepth = 10;
         mode = "3840x2160@143.988";
         position = "0x1440";
@@ -176,7 +174,6 @@
       };
 
       host.outputs."DP-1" = {
-        vrrFullscreenOnly = true;
         bitdepth = 10;
         mode = "3440x1440@144.000";
         position = "201x0";
@@ -227,6 +224,7 @@
             island = true;
             islandNotch = true;
             islandSatelliteBackground = true;
+            islandNotificationPopups = true;
             islandHomeLayout = [
               {
                 id = "launcherButton";

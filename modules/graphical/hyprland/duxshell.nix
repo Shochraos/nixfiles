@@ -125,6 +125,8 @@ in
             "Default Applications"."inode/directory" = "dev.duxlabs.files.desktop;";
           };
 
+          "dms/clsettings.json".force = true;
+
           "dfiles/ui-settings.json" = {
             force = true;
             text = builtins.toJSON {
@@ -228,16 +230,13 @@ in
             _: plugin: if plugin ? src then plugin // { src = lib.mkForce plugin.src; } else plugin
           ) osConfig.host.dms.plugins;
 
-          settings = {
-            clipboardSettings = {
-              disabled = false;
-              disableHistory = false;
-              maxHistory = 25;
-              maxEntrySize = 5242880;
-              autoClearDays = 1;
-              clearAtStartup = true;
-            };
+          clipboardSettings = {
+            maxHistory = 25;
+            autoClearDays = 1;
+            clearAtStartup = true;
+          };
 
+          settings = {
             soundsEnabled = true;
             muteSoundsWhenMediaPlaying = false;
             audioVisualizerEnabled = false;
@@ -292,8 +291,10 @@ in
             popoutElevationEnabled = false;
             barElevationEnabled = false;
 
-            cornerRadius = 14;
             hyprlandLayoutGapsOverride = -2;
+
+            screenCornersEnabled = true;
+            screenCornerRadius = 14;
 
             iconThemeDark = "dux-icons";
 
@@ -493,14 +494,6 @@ in
             powerMenuDefaultAction = "poweroff";
 
             barConfigs = map (bar: barDefaults // bar) osConfig.host.dms.barConfigs;
-
-            hyprlandOutputSettings = builtins.mapAttrs (
-              _: output:
-              lib.optionalAttrs (output.bitdepth != null) { inherit (output) bitdepth; }
-              // lib.optionalAttrs output.vrrFullscreenOnly { vrrFullscreenOnly = true; }
-              // lib.optionalAttrs output.hdr { supportsHdr = true; }
-              // lib.optionalAttrs output.wideColor { supportsWideColor = true; }
-            ) osConfig.host.outputs;
           };
         };
 

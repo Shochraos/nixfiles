@@ -93,17 +93,7 @@ in
                 hdr = mkOption {
                   type = types.bool;
                   default = false;
-                  description = "Output is HDR-capable. Advertised to DMS as `supportsHdr` and used as the target of `hdr-set`.";
-                };
-                wideColor = mkOption {
-                  type = types.bool;
-                  default = false;
-                  description = "Output covers a wide colour gamut. Advertised to DMS as `supportsWideColor`.";
-                };
-                vrrFullscreenOnly = mkOption {
-                  type = types.bool;
-                  default = false;
-                  description = "Restrict variable refresh rate to fullscreen surfaces.";
+                  description = "Output is HDR-capable. Used as the target of `hdr-set`.";
                 };
                 bitdepth = mkOption {
                   type = types.nullOr (
@@ -138,7 +128,7 @@ in
               };
             }
           );
-          description = "Physical outputs of this host, keyed by Hyprland output name. Consumed by duxshell (which derives the DMS output settings), by the hdr aspect (which drives the single entry with `hdr = true`) and by the hyprland aspect (which pins the geometry Hyprland cannot be told through DMS, and binds each output's workspaces to it).";
+          description = "Physical outputs of this host, keyed by Hyprland output name. Consumed by duxshell (which pins the bar to the primary output), by the hdr aspect (which drives the single entry with `hdr = true`) and by the hyprland aspect (which pins the geometry Hyprland cannot be told through DMS, and binds each output's workspaces to it).";
         };
 
         lact.gpus = mkOption {
