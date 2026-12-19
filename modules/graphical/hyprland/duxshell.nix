@@ -497,6 +497,14 @@ in
             powerMenuDefaultAction = "poweroff";
 
             barConfigs = map (bar: barDefaults // bar) osConfig.host.dms.barConfigs;
+
+            dockConfigs = [
+              {
+                id = "dock";
+                name = "Dock";
+                enabled = false;
+              }
+            ];
           };
         };
 
