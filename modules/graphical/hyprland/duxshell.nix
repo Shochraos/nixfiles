@@ -125,6 +125,8 @@ in
             "Default Applications"."inode/directory" = "dev.duxlabs.files.desktop;";
           };
 
+          "dms/clsettings.json".force = true;
+
           "dfiles/ui-settings.json" = {
             force = true;
             text = builtins.toJSON {
@@ -228,17 +230,15 @@ in
             _: plugin: if plugin ? src then plugin // { src = lib.mkForce plugin.src; } else plugin
           ) osConfig.host.dms.plugins;
 
-          settings = {
-            clipboardSettings = {
-              disabled = false;
-              disableHistory = false;
-              maxHistory = 25;
-              maxEntrySize = 5242880;
-              autoClearDays = 1;
-              clearAtStartup = true;
-            };
+          clipboardSettings = {
+            maxHistory = 25;
+            autoClearDays = 1;
+            clearAtStartup = true;
+          };
 
+          settings = {
             soundsEnabled = true;
+            soundNewNotification = false;
             muteSoundsWhenMediaPlaying = false;
             audioVisualizerEnabled = false;
 
@@ -292,8 +292,12 @@ in
             popoutElevationEnabled = false;
             barElevationEnabled = false;
 
-            cornerRadius = 14;
             hyprlandLayoutGapsOverride = -2;
+
+            radiusMode = "fixed";
+            fixedRadius = 14;
+            screenCornersEnabled = true;
+            screenCornerRadius = 14;
 
             iconThemeDark = "dux-icons";
 
@@ -378,48 +382,67 @@ in
                 w = 4;
                 h = 1;
               }
+              {
+                id = "edit";
+                enabled = true;
+                w = 1;
+                h = 1;
+                small = true;
+              }
             ];
 
             dashCards = [
               {
-                id = "calendar";
-                w = 6;
-                h = 5;
-                col = 0;
-                row = 1;
-              }
-              {
-                id = "clock";
-                w = 2;
+                id = "user";
+                w = 3;
                 h = 1;
                 col = 0;
+                row = 0;
+              }
+              {
+                id = "weather";
+                w = 3;
+                h = 1;
+                col = 3;
                 row = 0;
               }
               {
                 id = "sysmon";
-                instanceId = "sysmon-2";
-                w = 2;
+                instanceId = "cpu";
+                w = 3;
                 h = 1;
-                col = 2;
-                row = 0;
+                col = 0;
+                row = 1;
                 config = {
-                  layout = "bars";
-                  style = "icon";
+                  style = "ring";
                   metrics = [
                     {
                       device = "cpu";
                       vals = [
                         "usage"
                         "temp"
+                        "clock"
                       ];
-                      graph = false;
-                      on = true;
                     }
+                  ];
+                };
+              }
+              {
+                id = "sysmon";
+                instanceId = "memory";
+                w = 3;
+                h = 1;
+                col = 3;
+                row = 1;
+                config = {
+                  style = "ring";
+                  metrics = [
                     {
                       device = "memory";
-                      vals = [ "used" ];
-                      graph = false;
-                      on = true;
+                      vals = [
+                        "used"
+                        "swap"
+                      ];
                     }
                   ];
                 };
@@ -427,13 +450,12 @@ in
               {
                 id = "sysmon";
                 instanceId = "network-3";
-                w = 2;
+                w = 3;
                 h = 1;
-                col = 4;
-                row = 0;
+                col = 3;
+                row = 2;
                 config = {
-                  layout = "tiles";
-                  style = "icon";
+                  style = "ring";
                   graphInterval = 300;
                   metrics = [
                     {
@@ -443,12 +465,19 @@ in
                         "up"
                       ];
                       graph = true;
-                      on = true;
                     }
                   ];
                 };
               }
-            ];
+              {
+                id = "calendar";
+                w = 6;
+                h = 5;
+                col = 0;
+                row = 3;
+              }
+            ]
+            ++ osConfig.host.dms.dashCards;
 
             osdVolumeEnabled = false;
             osdMediaVolumeEnabled = false;
@@ -468,14 +497,6 @@ in
             powerMenuDefaultAction = "poweroff";
 
             barConfigs = map (bar: barDefaults // bar) osConfig.host.dms.barConfigs;
-
-            hyprlandOutputSettings = builtins.mapAttrs (
-              _: output:
-              lib.optionalAttrs (output.bitdepth != null) { inherit (output) bitdepth; }
-              // lib.optionalAttrs output.vrrFullscreenOnly { vrrFullscreenOnly = true; }
-              // lib.optionalAttrs output.hdr { supportsHdr = true; }
-              // lib.optionalAttrs output.wideColor { supportsWideColor = true; }
-            ) osConfig.host.outputs;
           };
         };
 
