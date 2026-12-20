@@ -3,6 +3,7 @@
   libx11,
   libxi,
   libxkbcommon,
+  libxtst,
   pmCuaDriver,
 }:
 pmCuaDriver.overrideAttrs (previous: {
@@ -11,5 +12,6 @@ pmCuaDriver.overrideAttrs (previous: {
     libx11
     libxi
     libxkbcommon
+    libxtst
   ];
 })
