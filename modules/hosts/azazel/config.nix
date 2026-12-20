@@ -238,6 +238,11 @@
                 enabled = true;
               }
               {
+                id = "spacer";
+                enabled = true;
+                size = 5;
+              }
+              {
                 id = "clock";
                 enabled = true;
               }
