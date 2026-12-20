@@ -9,7 +9,7 @@ let
   compatiblePatchelf = import packageSources.compatiblePatchelf { inherit lib; };
 
   supportedHyprlandVersion = "0.57.2";
-  supportedDriverVersion = "0.52.0";
+  supportedDriverVersion = "0.76.3";
 
   pmCuaDriver = pkgs: inputs.hermes-agent.packages.${pkgs.stdenv.hostPlatform.system}.pm-cua-driver;
 
