@@ -69,4 +69,37 @@ in
         pathConfig.PathChanged = vrcompositorLauncher;
       };
     };
+
+  den.aspects.steam-frame.provides.to-users.homeManager =
+    {
+      lib,
+      osConfig,
+      pkgs,
+      ...
+    }:
+    let
+      steamFrameDongle = pkgs.writeShellApplication {
+        name = "steam-frame-dongle";
+        runtimeInputs = [
+          osConfig.networking.networkmanager.package
+          pkgs.coreutils
+          pkgs.gnugrep
+        ];
+        text = builtins.readFile assets.steamFrameDongleScript;
+      };
+    in
+    {
+      systemd.user.services.steam-frame-dongle = {
+        Unit = {
+          Description = "Keep the Steam Frame dongle on only while the headset is awake";
+          PartOf = [ "graphical-session.target" ];
+        };
+        Service = {
+          ExecStart = lib.getExe steamFrameDongle;
+          Restart = "on-failure";
+          RestartSec = 5;
+        };
+        Install.WantedBy = [ "graphical-session.target" ];
+      };
+    };
 }
