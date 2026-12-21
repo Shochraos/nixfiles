@@ -32,9 +32,6 @@ in
 
       environment.sessionVariables.PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES = "1";
 
-      # UmeFrame
-      networking.firewall.allowedUDPPorts = [ 27870 ];
-
       boot.extraModprobeConfig = "options cfg80211 ieee80211_regdom=DE";
 
       environment.systemPackages = [ pkgs.iw ];
