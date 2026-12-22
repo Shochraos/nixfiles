@@ -47,6 +47,7 @@ in
       samrewrittenIcon = ../../assets/icons/samrewritten.png;
       sopsFile = ../../secrets/secrets.yaml;
       spotifastTemplate = ../../assets/templates/spotifast.json.j2;
+      steamFrameDongleScript = ../../assets/scripts/steam-frame-dongle.sh;
       steamvrCapabilitiesScript = ../../assets/scripts/steamvr-capabilities.py;
       steamTemplate = ../../assets/templates/steam.css;
       steamAccentsTemplate = ../../assets/templates/steam-accents.css;
