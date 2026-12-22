@@ -75,7 +75,7 @@ while true; do
   fi
   if wifi_is 'connected$'; then
     allow_idle_for "$idle_limit"
-  elif ((SECONDS >= off_at)) && ! wifi_is 'connecting'; then
+  elif ((SECONDS >= off_at)) && ! wifi_is 'connect(ed|ing)'; then
     set_radio off
     off_at=""
   fi
