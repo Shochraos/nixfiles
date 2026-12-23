@@ -207,6 +207,7 @@ in
           programs.zen-browser = {
             enable = true;
             nativeMessagingHosts = [ pkgs.keepassxc ];
+            env.MOZ_APP_DATA = "${config.xdg.configHome}/zen";
 
             profiles."Nix-Zen" = {
               isDefault = true;
