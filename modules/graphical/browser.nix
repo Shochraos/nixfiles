@@ -11,31 +11,29 @@ in
     { host, ... }:
     {
       nixos =
-        {
-          config,
-          lib,
-          pkgs,
-          ...
-        }:
+        { lib, pkgs, ... }:
         let
-          cookiesSecret = "zen/allowed-cookies/${lib.toLower host.name}";
-          cookiesMarker = "@ALLOWED_COOKIES@";
+          installedExtensions = {
+            "uBlock0@raymondhill.net" = "ublock-origin";
+            "sponsorBlocker@ajay.app" = "sponsorblock";
+            "firefox@tampermonkey.net" = "tampermonkey";
+            "keepassxc-browser@keepassxc.org" = "keepassxc-browser";
+          };
+
+          removedExtensions = [
+            "CanvasBlocker@kkapsner.de"
+            "@testpilot-containers"
+          ];
 
           policies = {
             ExtensionSettings =
-              builtins.mapAttrs
-                (_: pluginId: {
-                  install_url = "https://addons.mozilla.org/firefox/downloads/latest/${pluginId}/latest.xpi";
-                  installation_mode = "force_installed";
-                })
-                {
-                  "uBlock0@raymondhill.net" = "ublock-origin";
-                  "sponsorBlocker@ajay.app" = "sponsorblock";
-                  "firefox@tampermonkey.net" = "tampermonkey";
-                  "CanvasBlocker@kkapsner.de" = "canvasblocker";
-                  "@testpilot-containers" = "multi-account-containers";
-                  "keepassxc-browser@keepassxc.org" = "keepassxc-browser";
-                };
+              builtins.mapAttrs (_: pluginId: {
+                install_url = "https://addons.mozilla.org/firefox/downloads/latest/${pluginId}/latest.xpi";
+                installation_mode = "force_installed";
+              }) installedExtensions
+              // lib.genAttrs removedExtensions (_: {
+                installation_mode = "blocked";
+              });
 
             SearchEngines = {
               Default = "DuckDuckGo";
@@ -62,8 +60,7 @@ in
             };
 
             Cookies = {
-              Allow = cookiesMarker;
-              Behavior = "reject-foreign";
+              Behavior = "partition-foreign";
               Locked = true;
             };
 
@@ -145,34 +142,11 @@ in
 
           environment.systemPackages = [ pkgs.keepassxc ];
 
-          sops.secrets.${cookiesSecret} = { };
           sops.secrets."keepassxc/master-password" = {
             owner = "shochraos";
           };
 
-          sops.templates."zen-policies.json" = {
-            owner = "shochraos";
-            content =
-              builtins.replaceStrings
-                [ (builtins.toJSON cookiesMarker) ]
-                [ config.sops.placeholder.${cookiesSecret} ]
-                (builtins.toJSON { inherit policies; });
-          };
-
-          environment.etc."zen/policies/policies.json".source =
-            config.sops.templates."zen-policies.json".path;
-
-          system.activationScripts.zenPoliciesContract = {
-            deps = [ "setupSecrets" ];
-            text = ''
-              if ! ${lib.getExe pkgs.jq} -e '.policies.Cookies.Allow | type == "array"' \
-                ${config.sops.templates."zen-policies.json".path} >/dev/null 2>&1; then
-                echo "warning: sops secret ${cookiesSecret} must decrypt to a JSON array of origin strings; ${
-                  config.sops.templates."zen-policies.json".path
-                } has no array at .policies.Cookies.Allow, so Zen will discard every policy in it" >&2
-              fi
-            '';
-          };
+          environment.etc."zen/policies/policies.json".text = builtins.toJSON { inherit policies; };
         };
 
       provides.to-users.homeManager =
@@ -231,12 +205,7 @@ in
                 "privacy.donottrackheader.enabled" = true;
                 "widget.use-xdg-desktop-portal.file-picker" = 1;
 
-                "network.cookie.lifetimePolicy" = 2;
-                "privacy.sanitize.sanitizeOnShutdown" = true;
-                "privacy.clearOnShutdown.cookies" = true;
-                "privacy.clearOnShutdown.cache" = true;
-                "privacy.clearOnShutdown.history" = false;
-                "privacy.clearOnShutdown.sessions" = false;
+                "privacy.sanitize.sanitizeOnShutdown" = false;
 
                 "widget.wayland.fractional-scale.enabled" = true;
                 "apz.overscroll.enabled" = true;
